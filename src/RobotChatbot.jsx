@@ -289,7 +289,7 @@ export default function RobotChatbot() {
   const [messages, setMessages] = useState([
     {
       role: "bot",
-      text: "Hi! I'm **Jet's 3D assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
+      text: "Hi! I'm **Jet's assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
     },
   ]);
   const endRef = useRef(null);

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import RobotChatbot from "./RobotChatbot.jsx";
+import Snowfall from "./Snowfall.jsx";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -1114,6 +1115,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
     <>
+      <Snowfall />
       <Navbar activeSection={activeSection} />
       <PageIndicator activeSection={activeSection} />
       <main>

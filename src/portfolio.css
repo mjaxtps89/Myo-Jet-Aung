@@ -3985,3 +3985,349 @@ body,
   background: #ffffff;
   color: #080808;
 }
+
+/* ==========================================================================
+   Strict Black & White Cleanup (Remove Remaining Color Accents)
+   ========================================================================== */
+
+/* Alternating section backgrounds: pure black & subtle dark charcoal only */
+.section-band,
+.section-default,
+.numbered-section {
+  background: #080808 !important;
+  background-image: none !important;
+}
+
+.section-band {
+  background: #0c0c0c !important;
+}
+
+.section-inner::after {
+  color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Horizontal divider lines under every section heading */
+.section-heading::after,
+.section-heading::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.45), transparent) !important;
+  box-shadow: none !important;
+}
+
+/* Card eyebrows, labels & subtitles */
+.featured-card-top span,
+.featured-card-top b,
+.featured-stack span:first-child,
+.project-meta span,
+.about-card-heading span,
+.skills-group-heading b,
+.skills-group-heading span,
+.skills-category-count,
+.skill-count,
+.service-card-heading p,
+.service-card-heading b,
+.education-card-heading p,
+.company {
+  color: #d4d4d4 !important;
+}
+
+/* Skill count badges & skill tiles/icons */
+.skill-category-heading span,
+.skill-category-heading b,
+.skill-group-header b,
+.skill-group-header span {
+  color: #e5e5e5 !important;
+}
+
+.skill-item,
+.skill-tile,
+.skills-list li,
+.skill-card {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.skill-item svg,
+.skill-tile svg,
+.skills-list svg,
+.skill-card svg,
+.skill-icon svg {
+  color: #f5f5f5 !important;
+  filter: grayscale(1) brightness(1.15) !important;
+}
+
+/* Project live buttons ("Visit live project ↗") */
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid #ffffff !important;
+  border-radius: 10px;
+  background: #ffffff !important;
+  color: #080808 !important;
+  box-shadow: none !important;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  background: #e5e5e5 !important;
+  color: #050505 !important;
+}
+
+/* Contact form container */
+.contact-form,
+.contact-form-card,
+.contact-panel {
+  background: linear-gradient(145deg, rgba(22, 22, 22, 0.94), rgba(10, 10, 10, 0.96)) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Keep contact links & hero connect neutral white/gray */
+.contact-methods a,
+.contact-list a,
+.contact-info a {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #f5f5f5 !important;
+}
+
+.contact-methods a:hover,
+.contact-list a:hover,
+.contact-info a:hover {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* ==========================================================================
+   Christmas Theme (Evergreen, Festive Red & Warm Gold)
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  color: #f8faf8;
+  background: #06110c;
+  --accent: #d92b3a;
+  --accent-bright: #e5b84b;
+  --accent-soft: #86d3a6;
+  --muted: #b7c8be;
+  --muted-dim: #7b9386;
+  --line: rgba(229, 184, 75, 0.2);
+  --panel: rgba(20, 56, 38, 0.35);
+}
+
+html,
+body {
+  color: #f8faf8;
+  background-color: #06110c !important;
+}
+
+.section-band,
+.numbered-section {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(217, 43, 58, 0.14), transparent 38%),
+    radial-gradient(ellipse at 88% 85%, rgba(31, 122, 76, 0.18), transparent 40%),
+    linear-gradient(180deg, #07130d 0%, #0b1c14 50%, #07130d 100%) !important;
+}
+
+.section-default {
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(229, 184, 75, 0.1), transparent 36%),
+    radial-gradient(ellipse at 15% 80%, rgba(217, 43, 58, 0.1), transparent 38%),
+    linear-gradient(180deg, #0a1811 0%, #0e2118 50%, #09150f 100%) !important;
+}
+
+.scroll-progress span {
+  background: linear-gradient(90deg, #1f7a4c, #d92b3a 55%, #e5b84b) !important;
+  box-shadow: 0 0 12px rgba(229, 184, 75, 0.55) !important;
+}
+
+.navbar {
+  border-color: rgba(229, 184, 75, 0.26) !important;
+  background: linear-gradient(120deg, rgba(10, 28, 19, 0.88), rgba(32, 12, 16, 0.82)) !important;
+}
+
+.primary-nav a:hover,
+.primary-nav a:focus-visible,
+.primary-nav a[aria-current="location"] {
+  color: #e5b84b !important;
+}
+
+.primary-nav a[aria-current="location"]::after {
+  background: linear-gradient(90deg, #d92b3a, #e5b84b) !important;
+}
+
+.hero-aside {
+  background-image:
+    linear-gradient(rgba(229, 184, 75, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 184, 75, 0.1) 1px, transparent 1px) !important;
+  background-size: 44px 44px !important;
+}
+
+.hero-aside::before {
+  background: radial-gradient(circle at 50% 52%, transparent 28%, #07130d 84%) !important;
+}
+
+.hero-kicker {
+  border-color: rgba(217, 43, 58, 0.45) !important;
+  background: rgba(217, 43, 58, 0.16) !important;
+  color: #ffd7db !important;
+}
+
+.hero-kicker i {
+  background: #e5b84b !important;
+  box-shadow: 0 0 12px rgba(229, 184, 75, 0.85) !important;
+}
+
+.role-line {
+  background: linear-gradient(95deg, #d92b3a, #e5b84b 55%, #86d3a6) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.role-line i {
+  background: #e5b84b !important;
+}
+
+.hero-note {
+  border-left-color: #d92b3a !important;
+  background: linear-gradient(120deg, rgba(217, 43, 58, 0.12), rgba(10, 28, 19, 0.72)) !important;
+}
+
+.button-red,
+.project-link {
+  border-color: #f3c96b !important;
+  background: linear-gradient(115deg, #c81e2f, #9e1b28) !important;
+  color: #fff8f0 !important;
+  box-shadow: 0 4px 0 #661019, 0 10px 24px rgba(217, 43, 58, 0.28) !important;
+}
+
+.button-red:hover,
+.project-link:hover {
+  background: linear-gradient(115deg, #e02a3b, #b6202f) !important;
+  color: #ffffff !important;
+}
+
+.button-outline {
+  border-color: rgba(229, 184, 75, 0.34) !important;
+  background: rgba(18, 48, 33, 0.5) !important;
+  color: #f8faf8 !important;
+}
+
+.button-outline:hover {
+  border-color: #e5b84b !important;
+  background: rgba(229, 184, 75, 0.14) !important;
+}
+
+.section-heading::after,
+.section-heading::before {
+  background: linear-gradient(90deg, #d92b3a, #e5b84b 45%, transparent) !important;
+}
+
+.section-heading h2 span {
+  background: linear-gradient(100deg, #f3c96b, #86d3a6) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.featured-card,
+.service-card,
+.project-card,
+.experience-card,
+.about-card,
+.education-card,
+.skill-group,
+.contact-card,
+.contact-form,
+.contact-form-card,
+.contact-panel {
+  border-color: rgba(229, 184, 75, 0.18) !important;
+  background: linear-gradient(145deg, rgba(13, 35, 24, 0.88), rgba(8, 20, 14, 0.94)) !important;
+}
+
+.featured-card:hover,
+.service-card:hover,
+.project-card:hover,
+.experience-card:hover,
+.education-card:hover,
+.skill-group:hover {
+  border-color: rgba(229, 184, 75, 0.45) !important;
+}
+
+.featured-card-top span,
+.featured-card-top b,
+.featured-stack span:first-child,
+.project-meta span,
+.skill-category-heading b,
+.section-kicker span {
+  color: #e5b84b !important;
+}
+
+.service-icon,
+.experience-number,
+.education-icon {
+  border-color: rgba(229, 184, 75, 0.32) !important;
+  background: rgba(217, 43, 58, 0.18) !important;
+  color: #f3c96b !important;
+}
+
+.project-visual,
+.education-artwork {
+  filter: none !important;
+}
+
+.robot-launcher-badge {
+  background: #d92b3a !important;
+  color: #fff8f0 !important;
+  border-color: #e5b84b !important;
+}
+
+.robot-chat-panel {
+  border-color: rgba(229, 184, 75, 0.28) !important;
+  background: linear-gradient(155deg, rgba(11, 29, 20, 0.96), rgba(7, 16, 11, 0.98)) !important;
+}
+
+.robot-chat-bubble.is-user,
+.robot-chat-form button {
+  background: #d92b3a !important;
+  color: #ffffff !important;
+}
+
+/* Falling Snow Overlay (never blocks clicks) */
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 105vh, 0);
+  }
+}
+
+::selection {
+  background: #d92b3a;
+  color: #ffffff;
+}
