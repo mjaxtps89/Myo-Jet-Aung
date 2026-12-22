@@ -782,7 +782,9 @@ function About() {
         <div className="about-bento">
           <article className="about-card about-card--lead">
             <div className="about-card-heading">
-              <span className="service-icon" aria-hidden="true">M.</span>
+              <span className="service-icon" aria-hidden="true">
+                <User className="size-5" />
+              </span>
               <div>
                 <strong>Full-Stack Developer & AI Creator</strong>
                 <span>Yangon, Myanmar</span>
