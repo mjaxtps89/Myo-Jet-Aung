@@ -760,7 +760,6 @@ function VisitorCounter() {
         <span className="visitor-stat-icon" aria-hidden="true">
           <Users className="size-6" />
         </span>
-        <span className="visitor-stat-index">04</span>
       </div>
       <p className="visitor-stat-label">VISITORS</p>
       <strong className="visitor-stat-value">
