@@ -1,0 +1,19 @@
+{
+    "theme_color":  "#0e0e10",
+    "name":  "Myo Jet Aung — Developer Portfolio",
+    "background_color":  "#0e0e10",
+    "display":  "standalone",
+    "short_name":  "Myo Jet Aung",
+    "icons":  [
+                  {
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "/android-chrome-192x192.png"
+                  },
+                  {
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "/android-chrome-512x512.png"
+                  }
+              ]
+}
