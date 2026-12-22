@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Myo Jet Aung — Developer Portfolio</title>
+    <link>https://portfolio-mjaxtps89.vercel.app/</link>
+    <description>Full-Stack Developer &amp; IT Executive based in Yangon, Myanmar. Featured web projects, systems, and updates.</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 +0000</lastBuildDate>
+    <atom:link href="https://portfolio-mjaxtps89.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
+
+    <item>
+      <title>Zentry Gaming Experience</title>
+      <link>https://gaming-website-sand-five.vercel.app/</link>
+      <guid isPermaLink="true">https://gaming-website-sand-five.vercel.app/</guid>
+      <description>A cinematic landing page for a connected gaming universe, built with React, Tailwind CSS, and JavaScript.</description>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>FootBuzz — Live Football Dashboard</title>
+      <link>https://footbuzz-omega.vercel.app/</link>
+      <guid isPermaLink="true">https://footbuzz-omega.vercel.app/</guid>
+      <description>Follow football matches, live scores, and league standings in one place. Built with React, Tailwind CSS, and a football data API.</description>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>Stella's To-Do-Lists (PWA)</title>
+      <link>https://to-do-list-zeta-khaki.vercel.app/</link>
+      <guid isPermaLink="true">https://to-do-list-zeta-khaki.vercel.app/</guid>
+      <description>A shared daily task list with account sign-in and an installable Progressive Web App experience using React and Supabase.</description>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>HRMS &amp; Employee Management System Design</title>
+      <link>https://portfolio-mjaxtps89.vercel.app/#projects</link>
+      <guid isPermaLink="false">mja-portfolio-hrms</guid>
+      <description>Employee records and monthly payroll workflows with attendance-device integration considerations (React, Node.js, Express, MySQL).</description>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+
+    <item>
+      <title>KPI Tracker Workflow System</title>
+      <link>https://portfolio-mjaxtps89.vercel.app/#projects</link>
+      <guid isPermaLink="false">mja-portfolio-kpi</guid>
+      <description>Monthly performance evaluation for Admin, HR, Manager, and Employee roles with submission and review stages.</description>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>

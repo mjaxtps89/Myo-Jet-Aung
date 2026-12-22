@@ -1,19 +1,23 @@
 {
-    "theme_color":  "#0e0e10",
-    "name":  "Myo Jet Aung — Developer Portfolio",
-    "background_color":  "#0e0e10",
-    "display":  "standalone",
-    "short_name":  "Myo Jet Aung",
-    "icons":  [
-                  {
-                      "type":  "image/png",
-                      "sizes":  "192x192",
-                      "src":  "/android-chrome-192x192.png"
-                  },
-                  {
-                      "type":  "image/png",
-                      "sizes":  "512x512",
-                      "src":  "/android-chrome-512x512.png"
-                  }
-              ]
+  "id": "/",
+  "name": "Myo Jet Aung — Developer Portfolio",
+  "short_name": "Myo Jet Aung",
+  "description": "Full-Stack Developer & IT Executive based in Yangon, Myanmar. Practical web experiences, systems, and IT operations.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#06110c",
+  "theme_color": "#06110c",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

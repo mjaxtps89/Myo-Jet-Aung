@@ -1,8 +1,14 @@
 import { useEffect, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import pkg from "../package.json";
 import RobotChatbot from "./RobotChatbot.jsx";
 import Snowfall from "./Snowfall.jsx";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+import LoadingScreen from "./LoadingScreen.jsx";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,6 +22,7 @@ import {
   Phone,
   ServerCog,
   Send,
+  Users,
   Workflow,
   Wrench,
   X,
@@ -711,6 +718,58 @@ function Experience() {
   );
 }
 
+function VisitorCounter() {
+  const [count, setCount] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const storageKey = "mja_portfolio_visitor_count";
+    const countedKey = "mja_portfolio_counted";
+
+    const updateLocalFallback = () => {
+      try {
+        const current = Number(window.localStorage.getItem(storageKey) || "1");
+        const next = window.sessionStorage.getItem(countedKey) ? current : current + 1;
+        window.localStorage.setItem(storageKey, String(next));
+        window.sessionStorage.setItem(countedKey, "1");
+        if (active) setCount(next);
+      } catch {
+        if (active) setCount(1);
+      }
+    };
+
+    fetch("https://api.counterapi.dev/v1/myojetaung-portfolio/visits/up")
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("failed"))))
+      .then((data) => {
+        if (active && typeof data?.count === "number") {
+          setCount(data.count);
+        } else {
+          updateLocalFallback();
+        }
+      })
+      .catch(updateLocalFallback);
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return (
+    <article className="visitor-stat-card" aria-live="polite">
+      <div className="visitor-stat-top">
+        <span className="visitor-stat-icon" aria-hidden="true">
+          <Users className="size-6" />
+        </span>
+        <span className="visitor-stat-index">04</span>
+      </div>
+      <p className="visitor-stat-label">VISITORS</p>
+      <strong className="visitor-stat-value">
+        {count === null ? "—" : count.toLocaleString()}
+      </strong>
+    </article>
+  );
+}
+
 function About() {
   return (
     <section className="numbered-section section-band" id="about" data-number="03">
@@ -743,6 +802,7 @@ function About() {
             <span>Adaptability</span><span>Creativity</span><span>Organization</span>
           </div>
         </article>
+        <VisitorCounter />
       </div>
     </section>
   );
@@ -1109,12 +1169,108 @@ function Contact() {
   );
 }
 
+const HOLIDAY_LIGHTS = Array.from({ length: 18 }, (_, i) => ({
+  id: i,
+  color: ["red", "gold", "green", "ice"][i % 4],
+  delay: `${(i * 0.28).toFixed(2)}s`,
+}));
+
 export default function App() {
   const activeSection = useActiveSection();
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to(".hero-portrait", {
+        y: -10,
+        duration: 2.8,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      });
+
+      gsap.utils.toArray(".section-heading").forEach((heading) => {
+        gsap.from(heading, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.from(".project-card", {
+        y: 28,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".projects-grid",
+          start: "top 84%",
+          once: true,
+        },
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
+  const [loading, setLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const duration = 1800;
+    const start = performance.now();
+    let frameId = 0;
+
+    const tick = (now) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, (elapsed / duration) * 100);
+      setProgress(pct);
+      if (pct < 100) {
+        frameId = window.requestAnimationFrame(tick);
+      } else {
+        window.setTimeout(() => setLoading(false), 180);
+      }
+    };
+
+    frameId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
+
+  useEffect(() => {
+    if (!loading) {
+      document.body.style.overflow = "";
+      return undefined;
+    }
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [loading]);
 
   return (
     <MotionConfig reducedMotion="user">
     <>
+      <AnimatePresence>
+        {loading && <LoadingScreen progress={progress} />}
+      </AnimatePresence>
+      <div className="christmas-lights" aria-hidden="true">
+        {HOLIDAY_LIGHTS.map((bulb) => (
+          <span
+            key={bulb.id}
+            className={`light-bulb is-${bulb.color}`}
+            style={{ animationDelay: bulb.delay }}
+          />
+        ))}
+      </div>
       <Snowfall />
       <Navbar activeSection={activeSection} />
       <PageIndicator activeSection={activeSection} />
@@ -1130,7 +1286,12 @@ export default function App() {
         <Contact />
       </main>
       <footer className="site-footer page-width">
-        <p>© {new Date().getFullYear()} Myo Jet Aung</p>
+        <p>
+          © {new Date().getFullYear()} Myo Jet Aung
+          <span className="site-version" aria-label={`Website version ${pkg.version}`}>
+            v{pkg.version}
+          </span>
+        </p>
         <nav className="footer-links" aria-label="Quick links">
           <a href="#home">Home</a>
           <a href="#projects">Projects</a>

@@ -3527,14 +3527,14 @@ body {
 }
 
 .floating-tech-logo-face {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: linear-gradient(145deg, rgba(32, 32, 32, 0.88), rgba(12, 12, 12, 0.85));
+  border-color: rgba(255, 255, 255, 0.22);
+  background: linear-gradient(145deg, rgba(16, 38, 27, 0.88), rgba(8, 20, 14, 0.85));
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
-  color: #f5f5f5;
+  color: var(--icon-color);
 }
 
 .floating-tech-logo-face svg {
-  filter: none;
+  filter: drop-shadow(0 0 6px var(--icon-color));
 }
 
 .section-kicker {
@@ -4330,4 +4330,357 @@ body {
 ::selection {
   background: #d92b3a;
   color: #ffffff;
+}
+
+/* Visitor Counter in About Section */
+.visitor-card {
+  margin-top: 20px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 18px 26px;
+}
+
+.visitor-card-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.visitor-card-text {
+  flex: 1;
+  min-width: 140px;
+}
+
+.visitor-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(229, 184, 75, 0.32);
+  border-radius: 999px;
+  background: rgba(10, 28, 19, 0.65);
+  color: #f8faf8;
+  font-size: 13px;
+}
+
+.visitor-counter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #86d3a6;
+  box-shadow: 0 0 10px rgba(134, 211, 166, 0.85);
+}
+
+.visitor-counter-label {
+  color: #b7c8be;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.visitor-counter strong {
+  color: #e5b84b;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Redesigned Visitor Stat Card */
+.visitor-stat-card {
+  margin-top: 20px;
+  width: min(360px, 100%);
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 110, 96, 0.22);
+  background:
+    radial-gradient(circle at 12% 14%, rgba(217, 43, 58, 0.22), transparent 46%),
+    linear-gradient(155deg, rgba(20, 14, 16, 0.94), rgba(13, 12, 14, 0.98));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+}
+
+.visitor-stat-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.visitor-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 106, 90, 0.4);
+  background: rgba(120, 26, 26, 0.36);
+  color: #ffd5cf;
+  box-shadow: 0 0 24px rgba(217, 43, 58, 0.24);
+}
+
+.visitor-stat-index {
+  color: #ff6b57;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.visitor-stat-label {
+  margin: 0 0 6px;
+  color: #9b9999;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.visitor-stat-value {
+  display: block;
+  color: #ffe2dc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Website Version Indicator */
+.site-version {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 10px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(229, 184, 75, 0.32);
+  background: rgba(229, 184, 75, 0.1);
+  color: #f3c96b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+
+/* Twinkling Christmas Lights Garland */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 29;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  height: 18px;
+  padding-inline: 12px;
+  pointer-events: none;
+  border-top: 2px solid rgba(30, 74, 49, 0.7);
+}
+
+.light-bulb {
+  position: relative;
+  width: 7px;
+  height: 10px;
+  margin-top: 1px;
+  border-radius: 50% 50% 55% 55%;
+  animation: bulb-twinkle 2.4s ease-in-out infinite alternate;
+}
+
+.light-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 1.5px;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: #1a2d21;
+}
+
+.light-bulb.is-red {
+  background: #ff4f5e;
+  box-shadow: 0 0 8px rgba(255, 79, 94, 0.9), 0 0 14px rgba(217, 43, 58, 0.55);
+}
+
+.light-bulb.is-gold {
+  background: #ffd166;
+  box-shadow: 0 0 8px rgba(255, 209, 102, 0.9), 0 0 14px rgba(229, 184, 75, 0.55);
+}
+
+.light-bulb.is-green {
+  background: #6ee7b7;
+  box-shadow: 0 0 8px rgba(110, 231, 183, 0.85), 0 0 14px rgba(45, 168, 104, 0.5);
+}
+
+.light-bulb.is-ice {
+  background: #dbeafe;
+  box-shadow: 0 0 8px rgba(219, 234, 254, 0.9), 0 0 14px rgba(147, 197, 253, 0.5);
+}
+
+@keyframes bulb-twinkle {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Christmas Reloading / Preloader Screen */
+.christmas-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(217, 43, 58, 0.28), transparent 46%),
+    radial-gradient(ellipse at 82% 85%, rgba(229, 184, 75, 0.16), transparent 44%),
+    linear-gradient(145deg, #06140d 0%, #0b2116 50%, #050d09 100%);
+  overflow: hidden;
+}
+
+.christmas-loader-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.christmas-loader-snow span {
+  position: absolute;
+  top: -10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.christmas-loader-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(360px, 100%);
+  padding: 36px 28px 30px;
+  border: 1px solid rgba(229, 184, 75, 0.28);
+  border-radius: 24px;
+  background: linear-gradient(155deg, rgba(13, 35, 24, 0.88), rgba(7, 18, 12, 0.94));
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.55),
+    0 0 40px rgba(217, 43, 58, 0.14),
+    inset 0 1px rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.loader-ornament {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.loader-ornament-ring {
+  position: absolute;
+  top: -10px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #e5b84b;
+  border-radius: 50%;
+}
+
+.loader-ornament-cap {
+  width: 22px;
+  height: 10px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #b88a28, #f3c96b, #b88a28);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.loader-ornament-ball {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-top: -2px;
+  border-radius: 50%;
+  border: 2px solid rgba(243, 201, 107, 0.55);
+  background:
+    radial-gradient(circle at 30% 26%, #ff6b78 0%, #d92b3a 42%, #7f121d 100%);
+  box-shadow:
+    0 10px 28px rgba(217, 43, 58, 0.45),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.loader-snowflake-icon {
+  width: 30px;
+  height: 30px;
+  color: #fff8f0;
+  animation: loader-spin 6s linear infinite;
+}
+
+@keyframes loader-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-greeting {
+  margin: 0;
+  color: #e5b84b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.loader-title {
+  margin: 8px 0 4px;
+  color: #f8faf8;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.loader-subtitle {
+  margin: 0 0 22px;
+  color: #b7c8be;
+  font-size: 13px;
+}
+
+.loader-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.loader-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d92b3a, #e5b84b 55%, #86d3a6);
+  box-shadow: 0 0 12px rgba(229, 184, 75, 0.55);
+  transition: width 80ms linear;
+}
+
+.loader-percent {
+  margin-top: 10px;
+  color: #f3c96b;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }

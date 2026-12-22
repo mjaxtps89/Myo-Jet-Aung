@@ -165,6 +165,26 @@ function RobotCanvas({ isOpen, isHovered }) {
       metalness: 0.9,
     });
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const santaRed = new THREE.MeshStandardMaterial({
+      color: 0xd92b3a,
+      roughness: 0.55,
+      metalness: 0.08,
+    });
+    const santaFur = new THREE.MeshStandardMaterial({
+      color: 0xfff8f0,
+      roughness: 0.92,
+      metalness: 0.02,
+    });
+    const beltLeather = new THREE.MeshStandardMaterial({
+      color: 0x121212,
+      roughness: 0.45,
+      metalness: 0.25,
+    });
+    const goldBuckle = new THREE.MeshStandardMaterial({
+      color: 0xe5b84b,
+      roughness: 0.28,
+      metalness: 0.85,
+    });
 
     const robot = new THREE.Group();
     scene.add(robot);
@@ -207,25 +227,80 @@ function RobotCanvas({ isOpen, isHovered }) {
     rightEar.position.set(0.74, 0.02, 0);
     head.add(leftEar, rightEar);
 
-    // Antenna
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.38, 10), darkMetal);
-    stem.position.set(0, 0.68, 0);
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), glowMat);
-    tip.position.set(0, 0.9, 0);
-    head.add(stem, tip);
+    // Santa hat on top of head
+    const hatGroup = new THREE.Group();
+    hatGroup.position.set(0, 0.54, 0.02);
+    head.add(hatGroup);
 
-    // Compact torso / collar
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.2, 16), darkMetal);
-    neck.position.set(0, -0.4, 0);
-    robot.add(neck);
+    const hatBrim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.56, 0.14, 12, 24),
+      santaFur,
+    );
+    hatBrim.rotation.x = Math.PI / 2;
+    hatBrim.scale.set(1.18, 0.94, 0.95);
+    hatBrim.position.set(0, 0.04, 0);
+    hatGroup.add(hatBrim);
 
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.44, 0.66), whiteShell);
-    torso.position.set(0, -0.68, 0);
+    const hatCone = new THREE.Mesh(
+      new THREE.ConeGeometry(0.54, 0.92, 20),
+      santaRed,
+    );
+    hatCone.position.set(-0.08, 0.46, -0.04);
+    hatCone.rotation.z = 0.22;
+    hatCone.rotation.x = -0.1;
+    hatGroup.add(hatCone);
+
+    const pomPom = new THREE.Mesh(
+      new THREE.SphereGeometry(0.14, 16, 16),
+      santaFur,
+    );
+    pomPom.position.set(-0.22, 0.9, -0.09);
+    hatGroup.add(pomPom);
+
+    // Santa suit torso / collar / belt
+    const furCollar = new THREE.Mesh(
+      new THREE.TorusGeometry(0.32, 0.09, 10, 20),
+      santaFur,
+    );
+    furCollar.rotation.x = Math.PI / 2;
+    furCollar.scale.set(1.25, 0.9, 1);
+    furCollar.position.set(0, -0.44, 0);
+    robot.add(furCollar);
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.5, 0.72), santaRed);
+    torso.position.set(0, -0.7, 0);
     robot.add(torso);
 
-    const chestLight = new THREE.Mesh(new THREE.CircleGeometry(0.08, 16), glowMat);
-    chestLight.position.set(0, -0.66, 0.34);
-    robot.add(chestLight);
+    const frontTrim = new THREE.Mesh(
+      new THREE.BoxGeometry(0.18, 0.52, 0.08),
+      santaFur,
+    );
+    frontTrim.position.set(0, -0.7, 0.35);
+    robot.add(frontTrim);
+
+    const belt = new THREE.Mesh(
+      new THREE.BoxGeometry(1.06, 0.11, 0.76),
+      beltLeather,
+    );
+    belt.position.set(0, -0.78, 0);
+    robot.add(belt);
+
+    const buckle = new THREE.Mesh(
+      new THREE.BoxGeometry(0.24, 0.16, 0.08),
+      goldBuckle,
+    );
+    buckle.position.set(0, -0.78, 0.37);
+    robot.add(buckle);
+
+    const buckleInner = new THREE.Mesh(
+      new THREE.BoxGeometry(0.12, 0.08, 0.09),
+      beltLeather,
+    );
+    buckleInner.position.set(0, -0.78, 0.37);
+    robot.add(buckleInner);
+
+    // Reuse pomPom as the pulsing festive tip reference
+    const tip = pomPom;
 
     const onMouseMove = (event) => {
       stateRef.current.mx = (event.clientX / window.innerWidth) * 2 - 1;
@@ -273,6 +348,10 @@ function RobotCanvas({ isOpen, isHovered }) {
       darkMetal.dispose();
       visorMat.dispose();
       glowMat.dispose();
+      santaRed.dispose();
+      santaFur.dispose();
+      beltLeather.dispose();
+      goldBuckle.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
       }
@@ -289,7 +368,7 @@ export default function RobotChatbot() {
   const [messages, setMessages] = useState([
     {
       role: "bot",
-      text: "Hi! I'm **Jet's assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
+      text: "Merry Christmas! 🎄 I'm **Jet's festive assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
     },
   ]);
   const endRef = useRef(null);
