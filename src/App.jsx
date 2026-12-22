@@ -1311,7 +1311,7 @@ function Contact() {
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder="John Doe"
+                  placeholder="Mg"
                   maxLength="100"
                   required
                 />
@@ -1325,7 +1325,7 @@ function Contact() {
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="john@example.com"
+                  placeholder="mg@example.com"
                   maxLength="254"
                   required
                 />
