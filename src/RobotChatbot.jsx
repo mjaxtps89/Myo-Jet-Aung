@@ -1,0 +1,402 @@
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Send, X, Sparkles } from "lucide-react";
+import * as THREE from "three";
+
+const QUICK_PROMPTS = [
+  "Who is Myo Jet Aung?",
+  "What are his skills?",
+  "Show his projects",
+  "How to contact him?",
+];
+
+function getBotReply(rawInput) {
+  const q = rawInput.toLowerCase().trim();
+
+  if (!q) {
+    return "Ask me anything about Myo Jet Aung, his skills, projects, experience, education, or how to get in touch!";
+  }
+
+  if (/\b(hi|hello|hey|mingalaba|greetings|yo)\b/.test(q)) {
+    return "Hey there! 👋 I'm Jet's portfolio assistant. You can ask me about his **projects**, **skills**, **experience**, **education**, or **contact info**.";
+  }
+
+  if (/(contact|email|mail|phone|call|telegram|viber|reach|hire|message)/.test(q)) {
+    return [
+      "You can reach **Myo Jet Aung** directly via:",
+      "• **Email:** zmyujatawng@gmail.com",
+      "• **Phone:** +95 9 673 636 576",
+      "• **Telegram:** @jetjetofficial2",
+      "• **Viber:** @Jetjet187",
+      "• **Location:** Yangon, Myanmar",
+    ].join("\n");
+  }
+
+  if (/(project|portfolio|work|app|website|zentry|footbuzz|todo|to-do|hrms|kpi|asset|qr)/.test(q)) {
+    return [
+      "Here are **Myo Jet Aung's featured projects**:",
+      "• **Zentry Gaming Experience** — Cinematic gaming universe landing page (React, Tailwind CSS, JS).",
+      "• **FootBuzz** — Live football match & standings dashboard (React, Tailwind CSS, Football API).",
+      "• **Stella's To-Do-Lists** — Shared daily task list PWA with auth (React, Supabase).",
+      "• **HRMS & Employee Management** — Payroll & attendance workflow design (React, Node.js, Express, MySQL).",
+      "• **KPI Tracker** — Multi-role monthly evaluation system (React, Vite, Express, MySQL).",
+      "• **IT Asset Inventory & QR** — Device & QR tracking workflow concept.",
+    ].join("\n");
+  }
+
+  if (/(skill|tech|stack|language|framework|tool|database|know|use)/.test(q)) {
+    return [
+      "His core **skills & tech stack** include:",
+      "• **Frontend:** React, Vite, Tailwind CSS, HTML5, CSS3, JavaScript, PWA, React Router",
+      "• **Backend:** Node.js, Express, PHP, Laravel, Python",
+      "• **Databases & Services:** MySQL, MongoDB, Supabase, Postman, GitHub, Vercel",
+      "• **IT Operations:** Linux, networking, servers, Wi-Fi/VPN, backups, access control, troubleshooting",
+    ].join("\n");
+  }
+
+  if (/(experience|job|career|company|hext|shining star|video|editor|history)/.test(q)) {
+    return [
+      "**Work Experience:**",
+      "• **IT Executive** — Myanmar Shining Star Company (Current): Daily IT operations, servers, networks, security, backups, and upgrades.",
+      "• **IT Support Specialist** — HEXT: Hardware/software/network support, Wi-Fi, switches, VPN, and device maintenance.",
+      "• **Video Editor** — Freelance: Pacing, audio sync, color correction, motion graphics, and titles.",
+    ].join("\n");
+  }
+
+  if (/(education|study|school|ged|itpec|exam|certificate|diploma|qualif)/.test(q)) {
+    return [
+      "**Education & Qualifications:**",
+      "• **GED Diploma** (2022–2025) — SAMA Education Centre, Myitkyina.",
+      "• **ITPEC IP — Passed** — IT Passport Examination covering IT strategy, management, security, and networks.",
+    ].join("\n");
+  }
+
+  if (/(service|offer|focus|help|do for|build)/.test(q)) {
+    return [
+      "He focuses on three main areas:",
+      "• **Full-stack web development** — Responsive UIs & practical systems (React, Node.js, Express, MySQL).",
+      "• **Workflow-focused tools** — Employee management, KPI tracking, and IT asset workflows.",
+      "• **IT operations** — Hands-on support for computers, networks, servers, backups, and infrastructure.",
+    ].join("\n");
+  }
+
+  if (/(who|about|bio|background|name|live|location|myanmar|yangon|approach)/.test(q)) {
+    return "I represent **Myo Jet Aung**, a **Full-Stack Developer & AI Creator** based in **Yangon, Myanmar**. He combines hands-on IT operations experience with full-stack web development to build practical, real-world systems. His approach: *Start with the real problem. Build something people can actually use.*";
+  }
+
+  if (/(thank|thanks|thx|cool|awesome|nice)/.test(q)) {
+    return "You're welcome! Let me know if you want to know anything else about Jet's portfolio.";
+  }
+
+  return "I'm not sure about that one yet, but you can ask me about **Myo Jet Aung's bio**, **projects**, **skills**, **experience**, **education**, or **contact info** — or email him directly at **zmyujatawng@gmail.com**.";
+}
+
+function renderMessageText(text) {
+  return text.split("\n").map((line, i) => {
+    const parts = line.split(/(\*\*.*?\*\*|\*.*?\*)/g);
+    return (
+      <p key={i} style={{ margin: i === 0 ? 0 : "6px 0 0", lineHeight: 1.55 }}>
+        {parts.map((part, j) => {
+          if (part.startsWith("**") && part.endsWith("**")) {
+            return <strong key={j} style={{ color: "#ffffff", fontWeight: 700 }}>{part.slice(2, -2)}</strong>;
+          }
+          if (part.startsWith("*") && part.endsWith("*")) {
+            return <em key={j} style={{ color: "#e5e5e5" }}>{part.slice(1, -1)}</em>;
+          }
+          return part;
+        })}
+      </p>
+    );
+  });
+}
+
+function RobotCanvas({ isOpen, isHovered }) {
+  const mountRef = useRef(null);
+  const stateRef = useRef({ isOpen, isHovered, mx: 0, my: 0 });
+
+  useEffect(() => {
+    stateRef.current.isOpen = isOpen;
+    stateRef.current.isHovered = isHovered;
+  }, [isOpen, isHovered]);
+
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return undefined;
+
+    const width = 92;
+    const height = 92;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.15, 4.15);
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // Lighting for sleek monochrome metallic look
+    const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+    scene.add(ambient);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    keyLight.position.set(3, 4, 5);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xd4d4d4, 0.85);
+    rimLight.position.set(-4, 2, -3);
+    scene.add(rimLight);
+
+    // Materials
+    const whiteShell = new THREE.MeshStandardMaterial({
+      color: 0xf5f5f5,
+      roughness: 0.25,
+      metalness: 0.35,
+    });
+    const darkMetal = new THREE.MeshStandardMaterial({
+      color: 0x171717,
+      roughness: 0.35,
+      metalness: 0.7,
+    });
+    const visorMat = new THREE.MeshStandardMaterial({
+      color: 0x050505,
+      roughness: 0.08,
+      metalness: 0.9,
+    });
+    const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+    const robot = new THREE.Group();
+    scene.add(robot);
+
+    // Head group
+    const head = new THREE.Group();
+    head.position.y = 0.22;
+    robot.add(head);
+
+    // Rounded head box (approximated with slightly scaled sphere/box combo)
+    const headMesh = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.04, 1.02), whiteShell);
+    head.add(headMesh);
+
+    const topBevel = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.24, 20), whiteShell);
+    topBevel.rotation.z = Math.PI / 2;
+    topBevel.position.set(0, 0.22, 0);
+    topBevel.scale.set(0.55, 1, 1);
+    head.add(topBevel);
+
+    // Face visor
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.6, 0.14), visorMat);
+    visor.position.set(0, 0.02, 0.48);
+    head.add(visor);
+
+    // Glowing eyes
+    const eyeGeo = new THREE.CapsuleGeometry(0.085, 0.12, 8, 12);
+    const leftEye = new THREE.Mesh(eyeGeo, glowMat);
+    leftEye.position.set(-0.26, 0.04, 0.57);
+    const rightEye = new THREE.Mesh(eyeGeo, glowMat);
+    rightEye.position.set(0.26, 0.04, 0.57);
+    head.add(leftEye, rightEye);
+
+    // Ear pods
+    const earGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.18, 20);
+    const leftEar = new THREE.Mesh(earGeo, darkMetal);
+    leftEar.rotation.z = Math.PI / 2;
+    leftEar.position.set(-0.74, 0.02, 0);
+    const rightEar = new THREE.Mesh(earGeo, darkMetal);
+    rightEar.rotation.z = Math.PI / 2;
+    rightEar.position.set(0.74, 0.02, 0);
+    head.add(leftEar, rightEar);
+
+    // Antenna
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.38, 10), darkMetal);
+    stem.position.set(0, 0.68, 0);
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 16), glowMat);
+    tip.position.set(0, 0.9, 0);
+    head.add(stem, tip);
+
+    // Compact torso / collar
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.2, 16), darkMetal);
+    neck.position.set(0, -0.4, 0);
+    robot.add(neck);
+
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.44, 0.66), whiteShell);
+    torso.position.set(0, -0.68, 0);
+    robot.add(torso);
+
+    const chestLight = new THREE.Mesh(new THREE.CircleGeometry(0.08, 16), glowMat);
+    chestLight.position.set(0, -0.66, 0.34);
+    robot.add(chestLight);
+
+    const onMouseMove = (event) => {
+      stateRef.current.mx = (event.clientX / window.innerWidth) * 2 - 1;
+      stateRef.current.my = (event.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+
+    let frameId = 0;
+    const clock = new THREE.Clock();
+
+    const animate = () => {
+      frameId = window.requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+      const { isHovered: hovered, isOpen: open, mx, my } = stateRef.current;
+
+      // Gentle floating bob
+      robot.position.y = Math.sin(t * 2.1) * 0.08 + (hovered ? 0.06 : 0);
+
+      // Subtle head tracking toward cursor
+      const targetRotY = open ? -0.18 : mx * 0.32;
+      const targetRotX = open ? -0.08 : my * 0.14;
+      head.rotation.y += (targetRotY - head.rotation.y) * 0.08;
+      head.rotation.x += (targetRotX - head.rotation.x) * 0.08;
+      robot.rotation.y = Math.sin(t * 0.8) * 0.08;
+
+      // Periodic blink
+      const blinkCycle = t % 4.2;
+      const eyeScaleY = blinkCycle > 4.02 ? 0.15 : 1;
+      leftEye.scale.y += (eyeScaleY - leftEye.scale.y) * 0.35;
+      rightEye.scale.y += (eyeScaleY - rightEye.scale.y) * 0.35;
+
+      // Antenna pulse
+      const pulse = 0.92 + Math.sin(t * 3.5) * 0.12;
+      tip.scale.setScalar(pulse);
+
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("mousemove", onMouseMove);
+      renderer.dispose();
+      whiteShell.dispose();
+      darkMetal.dispose();
+      visorMat.dispose();
+      glowMat.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return <div ref={mountRef} className="robot-canvas-wrap" aria-hidden="true" />;
+}
+
+export default function RobotChatbot() {
+  const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState([
+    {
+      role: "bot",
+      text: "Hi! I'm **Jet's 3D assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
+    },
+  ]);
+  const endRef = useRef(null);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, open]);
+
+  const sendMessage = (text) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [
+      ...prev,
+      { role: "user", text: trimmed },
+      { role: "bot", text: getBotReply(trimmed) },
+    ]);
+    setInput("");
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    sendMessage(input);
+  };
+
+  return (
+    <div className="robot-chatbot">
+      <AnimatePresence>
+        {open && (
+          <motion.section
+            className="robot-chat-panel"
+            aria-label="Portfolio assistant chat"
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+          >
+            <header className="robot-chat-header">
+              <div className="robot-chat-title">
+                <span className="robot-status-dot" aria-hidden="true" />
+                <div>
+                  <strong>Jet Assistant</strong>
+                  <span>Ask about my portfolio</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="robot-chat-close"
+                onClick={() => setOpen(false)}
+                aria-label="Close chat"
+              >
+                <X className="size-4" aria-hidden="true" />
+              </button>
+            </header>
+
+            <div className="robot-chat-messages">
+              {messages.map((msg, idx) => (
+                <div
+                  key={idx}
+                  className={`robot-chat-bubble ${msg.role === "user" ? "is-user" : "is-bot"}`}
+                >
+                  {renderMessageText(msg.text)}
+                </div>
+              ))}
+              <div ref={endRef} />
+            </div>
+
+            <div className="robot-quick-prompts">
+              {QUICK_PROMPTS.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => sendMessage(prompt)}
+                >
+                  <Sparkles className="size-3" aria-hidden="true" />
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            <form className="robot-chat-form" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask anything..."
+                aria-label="Ask the portfolio assistant"
+              />
+              <button type="submit" aria-label="Send message">
+                <Send className="size-4" aria-hidden="true" />
+              </button>
+            </form>
+          </motion.section>
+        )}
+      </AnimatePresence>
+
+      <button
+        type="button"
+        className="robot-launcher"
+        onClick={() => setOpen((prev) => !prev)}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        aria-label={open ? "Close 3D robot assistant" : "Open 3D robot assistant"}
+        aria-expanded={open}
+      >
+        <RobotCanvas isOpen={open} isHovered={hovered} />
+        {!open && <span className="robot-launcher-badge">Ask me</span>}
+      </button>
+    </div>
+  );
+}

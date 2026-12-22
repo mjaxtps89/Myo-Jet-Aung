@@ -4,17 +4,17 @@
 
 :root {
   font-family: "Aptos", "Segoe UI", Arial, sans-serif;
-  color: #f5eff8;
-  background: #08060b;
+  color: #f5f5f5;
+  background: #080808;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --red: #a33cf1;
-  --red-bright: #ff315c;
-  --muted: #b8adbf;
-  --muted-dim: #84778e;
-  --line: rgba(224, 197, 242, 0.15);
-  --panel: rgba(163, 60, 241, 0.08);
+  --red: #ffffff;
+  --red-bright: #e5e5e5;
+  --muted: #a3a3a3;
+  --muted-dim: #737373;
+  --line: rgba(255, 255, 255, 0.14);
+  --panel: rgba(255, 255, 255, 0.05);
 }
 
 * {
@@ -27,7 +27,7 @@ html {
 body {
   margin: 0;
   min-width: 0;
-  background: #08060b;
+  background: #080808;
   overflow-x: hidden;
 }
 body,
@@ -43,8 +43,8 @@ button {
   color: inherit;
 }
 ::selection {
-  color: #fff7fb;
-  background: #a33cf1;
+  color: #080808;
+  background: #ffffff;
 }
 
 .ambient {
@@ -60,15 +60,16 @@ button {
   left: 28%;
   width: 680px;
   height: 480px;
-  background: #a71c36;
+  background: #ffffff;
+  opacity: 0.05;
 }
 .ambient-blue {
   top: 820px;
   right: -200px;
   width: 550px;
   height: 520px;
-  background: #273f93;
-  opacity: 0.1;
+  background: #d4d4d4;
+  opacity: 0.04;
 }
 .page-width {
   width: min(1120px, calc(100% - 64px));
