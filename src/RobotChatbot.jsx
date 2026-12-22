@@ -1,94 +1,197 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Send, X, Sparkles } from "lucide-react";
+import {
+  Send,
+  X,
+  Sparkles,
+  RotateCcw,
+  Copy,
+  Check,
+  Mail,
+  ExternalLink,
+  ArrowDownRight,
+} from "lucide-react";
 import * as THREE from "three";
 
+const EMAIL = "zmyujatawng@gmail.com";
+const TELEGRAM_URL = "https://t.me/jetjetofficial2";
+const VIBER_URL = "viber://chat?number=%2B959673636576";
+const PHONE_URL = "tel:+959673636576";
+
 const QUICK_PROMPTS = [
-  "Who is Myo Jet Aung?",
-  "What are his skills?",
+  "Hire / Work together",
   "Show his projects",
+  "What are his skills?",
   "How to contact him?",
 ];
+
+const INITIAL_MESSAGE = {
+  role: "bot",
+  text: "Hi! I'm **Jet's 3D assistant**. Ask me anything about **Myo Jet Aung**, his projects, skills, or availability for your next project.",
+  actions: [
+    { label: "View Projects", type: "scroll", target: "projects" },
+    { label: "Contact Jet", type: "scroll", target: "contact" },
+  ],
+};
 
 function getBotReply(rawInput) {
   const q = rawInput.toLowerCase().trim();
 
   if (!q) {
-    return "Ask me anything about Myo Jet Aung, his skills, projects, experience, education, or how to get in touch!";
+    return {
+      text: "Ask me anything about Myo Jet Aung, his skills, projects, experience, education, or how to work together!",
+    };
   }
 
   if (/\b(hi|hello|hey|mingalaba|greetings|yo)\b/.test(q)) {
-    return "Hey there! 👋 I'm Jet's portfolio assistant. You can ask me about his **projects**, **skills**, **experience**, **education**, or **contact info**.";
+    return {
+      text: "Hey there! 👋 I'm Jet's portfolio assistant. How can I help you today? You can ask about **hiring**, **projects**, **skills**, **experience**, or **contact info**.",
+      actions: [
+        { label: "Hire / Work together", type: "prompt", value: "Hire / Work together" },
+        { label: "Show his projects", type: "prompt", value: "Show his projects" },
+      ],
+    };
   }
 
-  if (/(contact|email|mail|phone|call|telegram|viber|reach|hire|message)/.test(q)) {
-    return [
-      "You can reach **Myo Jet Aung** directly via:",
-      "• **Email:** zmyujatawng@gmail.com",
-      "• **Phone:** +95 9 673 636 576",
-      "• **Telegram:** @jetjetofficial2",
-      "• **Viber:** @Jetjet187",
-      "• **Location:** Yangon, Myanmar",
-    ].join("\n");
+  if (/(hire|work together|freelance|available|availability|price|rate|quote|project idea|build my|need a website|collaborate)/.test(q)) {
+    return {
+      text: [
+        "**Yes — Myo Jet Aung is open for new projects and collaborations!**",
+        "He can help you build:",
+        "• **Responsive websites & web apps** (React, Tailwind CSS, Vite)",
+        "• **Full-stack workflow systems** (Node.js, Express, MySQL, Supabase)",
+        "• **IT operations & technical consulting**",
+        "Reach out via Email or Telegram with your idea to get started!",
+      ].join("\n"),
+      actions: [
+        { label: "Email Jet", type: "link", href: `mailto:${EMAIL}` },
+        { label: "Copy Email", type: "copy", value: EMAIL },
+        { label: "Telegram", type: "link", href: TELEGRAM_URL, external: true },
+        { label: "Go to Contact", type: "scroll", target: "contact" },
+      ],
+    };
   }
 
-  if (/(project|portfolio|work|app|website|zentry|footbuzz|todo|to-do|hrms|kpi|asset|qr)/.test(q)) {
-    return [
-      "Here are **Myo Jet Aung's featured projects**:",
-      "• **Zentry Gaming Experience** — Cinematic gaming universe landing page (React, Tailwind CSS, JS).",
-      "• **FootBuzz** — Live football match & standings dashboard (React, Tailwind CSS, Football API).",
-      "• **Stella's To-Do-Lists** — Shared daily task list PWA with auth (React, Supabase).",
-      "• **HRMS & Employee Management** — Payroll & attendance workflow design (React, Node.js, Express, MySQL).",
-      "• **KPI Tracker** — Multi-role monthly evaluation system (React, Vite, Express, MySQL).",
-      "• **IT Asset Inventory & QR** — Device & QR tracking workflow concept.",
-    ].join("\n");
+  if (/(contact|email|mail|phone|call|telegram|viber|reach|message)/.test(q)) {
+    return {
+      text: [
+        "You can reach **Myo Jet Aung** directly via:",
+        `• **Email:** ${EMAIL}`,
+        "• **Phone:** +95 9 673 636 576",
+        "• **Telegram:** @jetjetofficial2",
+        "• **Viber:** @Jetjet187",
+        "• **Location:** Yangon, Myanmar",
+      ].join("\n"),
+      actions: [
+        { label: "Copy Email", type: "copy", value: EMAIL },
+        { label: "Email", type: "link", href: `mailto:${EMAIL}` },
+        { label: "Call", type: "link", href: PHONE_URL },
+        { label: "Telegram", type: "link", href: TELEGRAM_URL, external: true },
+        { label: "Viber", type: "link", href: VIBER_URL },
+      ],
+    };
+  }
+
+  if (/(project|portfolio|work|app|website|zentry|footbuzz|todo|to-do|hrms|kpi|asset|qr|demo)/.test(q)) {
+    return {
+      text: [
+        "Here are **Myo Jet Aung's featured projects**:",
+        "• **Zentry Gaming Experience** — Cinematic gaming universe landing page (React, Tailwind CSS, JS).",
+        "• **FootBuzz** — Live football match & standings dashboard (React, Tailwind CSS, Football API).",
+        "• **Stella's To-Do-Lists** — Shared daily task list PWA with auth (React, Supabase).",
+        "• **HRMS & Employee Management** — Payroll & attendance workflow design (React, Node.js, Express, MySQL).",
+        "• **KPI Tracker** — Multi-role monthly evaluation system (React, Vite, Express, MySQL).",
+        "• **IT Asset Inventory & QR** — Device & QR tracking workflow concept.",
+      ].join("\n"),
+      actions: [
+        { label: "Jump to Projects", type: "scroll", target: "projects" },
+        { label: "Zentry Live", type: "link", href: "https://gaming-website-sand-five.vercel.app/", external: true },
+        { label: "FootBuzz Live", type: "link", href: "https://footbuzz-omega.vercel.app/", external: true },
+        { label: "To-Do PWA", type: "link", href: "https://to-do-list-zeta-khaki.vercel.app/", external: true },
+      ],
+    };
   }
 
   if (/(skill|tech|stack|language|framework|tool|database|know|use)/.test(q)) {
-    return [
-      "His core **skills & tech stack** include:",
-      "• **Frontend:** React, Vite, Tailwind CSS, HTML5, CSS3, JavaScript, PWA, React Router",
-      "• **Backend:** Node.js, Express, PHP, Laravel, Python",
-      "• **Databases & Services:** MySQL, MongoDB, Supabase, Postman, GitHub, Vercel",
-      "• **IT Operations:** Linux, networking, servers, Wi-Fi/VPN, backups, access control, troubleshooting",
-    ].join("\n");
+    return {
+      text: [
+        "His core **skills & tech stack** include:",
+        "• **Frontend:** React, Vite, Tailwind CSS, HTML5, CSS3, JavaScript, PWA, React Router",
+        "• **Backend:** Node.js, Express, PHP, Laravel, Python",
+        "• **Databases & Services:** MySQL, MongoDB, Supabase, Postman, GitHub, Vercel",
+        "• **IT Operations:** Linux, networking, servers, Wi-Fi/VPN, backups, access control, troubleshooting",
+      ].join("\n"),
+      actions: [
+        { label: "Jump to Skills", type: "scroll", target: "skills" },
+      ],
+    };
   }
 
   if (/(experience|job|career|company|hext|shining star|video|editor|history)/.test(q)) {
-    return [
-      "**Work Experience:**",
-      "• **IT Executive** — Myanmar Shining Star Company (Current): Daily IT operations, servers, networks, security, backups, and upgrades.",
-      "• **IT Support Specialist** — HEXT: Hardware/software/network support, Wi-Fi, switches, VPN, and device maintenance.",
-      "• **Video Editor** — Freelance: Pacing, audio sync, color correction, motion graphics, and titles.",
-    ].join("\n");
+    return {
+      text: [
+        "**Work Experience:**",
+        "• **IT Executive** — Myanmar Shining Star Company (Current): Daily IT operations, servers, networks, security, backups, and upgrades.",
+        "• **IT Support Specialist** — HEXT: Hardware/software/network support, Wi-Fi, switches, VPN, and device maintenance.",
+        "• **Video Editor** — Freelance: Pacing, audio sync, color correction, motion graphics, and titles.",
+      ].join("\n"),
+      actions: [
+        { label: "Jump to Experience", type: "scroll", target: "experience" },
+      ],
+    };
   }
 
   if (/(education|study|school|ged|itpec|exam|certificate|diploma|qualif)/.test(q)) {
-    return [
-      "**Education & Qualifications:**",
-      "• **GED Diploma** (2022–2025) — SAMA Education Centre, Myitkyina.",
-      "• **ITPEC IP — Passed** — IT Passport Examination covering IT strategy, management, security, and networks.",
-    ].join("\n");
+    return {
+      text: [
+        "**Education & Qualifications:**",
+        "• **GED Diploma** (2022–2025) — SAMA Education Centre, Myitkyina.",
+        "• **ITPEC IP — Passed** — IT Passport Examination covering IT strategy, management, security, and networks.",
+      ].join("\n"),
+      actions: [
+        { label: "Jump to Education", type: "scroll", target: "education" },
+      ],
+    };
   }
 
   if (/(service|offer|focus|help|do for|build)/.test(q)) {
-    return [
-      "He focuses on three main areas:",
-      "• **Full-stack web development** — Responsive UIs & practical systems (React, Node.js, Express, MySQL).",
-      "• **Workflow-focused tools** — Employee management, KPI tracking, and IT asset workflows.",
-      "• **IT operations** — Hands-on support for computers, networks, servers, backups, and infrastructure.",
-    ].join("\n");
+    return {
+      text: [
+        "He focuses on three main areas:",
+        "• **Full-stack web development** — Responsive UIs & practical systems (React, Node.js, Express, MySQL).",
+        "• **Workflow-focused tools** — Employee management, KPI tracking, and IT asset workflows.",
+        "• **IT operations** — Hands-on support for computers, networks, servers, backups, and infrastructure.",
+      ].join("\n"),
+      actions: [
+        { label: "Jump to Services", type: "scroll", target: "services" },
+        { label: "Hire / Work together", type: "prompt", value: "Hire / Work together" },
+      ],
+    };
   }
 
   if (/(who|about|bio|background|name|live|location|myanmar|yangon|approach)/.test(q)) {
-    return "I represent **Myo Jet Aung**, a **Full-Stack Developer & AI Creator** based in **Yangon, Myanmar**. He combines hands-on IT operations experience with full-stack web development to build practical, real-world systems. His approach: *Start with the real problem. Build something people can actually use.*";
+    return {
+      text: "I represent **Myo Jet Aung**, a **Full-Stack Developer & AI Creator** based in **Yangon, Myanmar**. He combines hands-on IT operations experience with full-stack web development to build practical, real-world systems. His approach: *Start with the real problem. Build something people can actually use.*",
+      actions: [
+        { label: "Jump to About", type: "scroll", target: "about" },
+        { label: "How to contact him?", type: "prompt", value: "How to contact him?" },
+      ],
+    };
   }
 
   if (/(thank|thanks|thx|cool|awesome|nice)/.test(q)) {
-    return "You're welcome! Let me know if you want to know anything else about Jet's portfolio.";
+    return {
+      text: "You're welcome! Let me know if you want to explore his projects or get in touch.",
+    };
   }
 
-  return "I'm not sure about that one yet, but you can ask me about **Myo Jet Aung's bio**, **projects**, **skills**, **experience**, **education**, or **contact info** — or email him directly at **zmyujatawng@gmail.com**.";
+  return {
+    text: `I'm not sure about that one yet, but you can ask me about **hiring**, **projects**, **skills**, **experience**, **education**, or **contact info** — or reach Jet directly at **${EMAIL}**.`,
+    actions: [
+      { label: "Copy Email", type: "copy", value: EMAIL },
+      { label: "Go to Contact", type: "scroll", target: "contact" },
+    ],
+  };
 }
 
 function renderMessageText(text) {
@@ -136,7 +239,6 @@ function RobotCanvas({ isOpen, isHovered }) {
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // Lighting for sleek monochrome metallic look
     const ambient = new THREE.AmbientLight(0xffffff, 0.65);
     scene.add(ambient);
 
@@ -148,7 +250,6 @@ function RobotCanvas({ isOpen, isHovered }) {
     rimLight.position.set(-4, 2, -3);
     scene.add(rimLight);
 
-    // Materials
     const whiteShell = new THREE.MeshStandardMaterial({
       color: 0xf5f5f5,
       roughness: 0.25,
@@ -189,12 +290,10 @@ function RobotCanvas({ isOpen, isHovered }) {
     const robot = new THREE.Group();
     scene.add(robot);
 
-    // Head group
     const head = new THREE.Group();
     head.position.y = 0.22;
     robot.add(head);
 
-    // Rounded head box (approximated with slightly scaled sphere/box combo)
     const headMesh = new THREE.Mesh(new THREE.BoxGeometry(1.36, 1.04, 1.02), whiteShell);
     head.add(headMesh);
 
@@ -204,12 +303,10 @@ function RobotCanvas({ isOpen, isHovered }) {
     topBevel.scale.set(0.55, 1, 1);
     head.add(topBevel);
 
-    // Face visor
     const visor = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.6, 0.14), visorMat);
     visor.position.set(0, 0.02, 0.48);
     head.add(visor);
 
-    // Glowing eyes
     const eyeGeo = new THREE.CapsuleGeometry(0.085, 0.12, 8, 12);
     const leftEye = new THREE.Mesh(eyeGeo, glowMat);
     leftEye.position.set(-0.26, 0.04, 0.57);
@@ -217,7 +314,6 @@ function RobotCanvas({ isOpen, isHovered }) {
     rightEye.position.set(0.26, 0.04, 0.57);
     head.add(leftEye, rightEye);
 
-    // Ear pods
     const earGeo = new THREE.CylinderGeometry(0.22, 0.22, 0.18, 20);
     const leftEar = new THREE.Mesh(earGeo, darkMetal);
     leftEar.rotation.z = Math.PI / 2;
@@ -316,23 +412,19 @@ function RobotCanvas({ isOpen, isHovered }) {
       const t = clock.getElapsedTime();
       const { isHovered: hovered, isOpen: open, mx, my } = stateRef.current;
 
-      // Gentle floating bob
       robot.position.y = Math.sin(t * 2.1) * 0.08 + (hovered ? 0.06 : 0);
 
-      // Subtle head tracking toward cursor
       const targetRotY = open ? -0.18 : mx * 0.32;
       const targetRotX = open ? -0.08 : my * 0.14;
       head.rotation.y += (targetRotY - head.rotation.y) * 0.08;
       head.rotation.x += (targetRotX - head.rotation.x) * 0.08;
       robot.rotation.y = Math.sin(t * 0.8) * 0.08;
 
-      // Periodic blink
       const blinkCycle = t % 4.2;
       const eyeScaleY = blinkCycle > 4.02 ? 0.15 : 1;
       leftEye.scale.y += (eyeScaleY - leftEye.scale.y) * 0.35;
       rightEye.scale.y += (eyeScaleY - rightEye.scale.y) * 0.35;
 
-      // Antenna pulse
       const pulse = 0.92 + Math.sin(t * 3.5) * 0.12;
       tip.scale.setScalar(pulse);
 
@@ -365,27 +457,64 @@ export default function RobotChatbot() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([
-    {
-      role: "bot",
-      text: "Merry Christmas! 🎄 I'm **Jet's festive assistant**. Click a quick prompt below or ask me anything about this portfolio or Myo Jet Aung!",
-    },
-  ]);
+  const [typing, setTyping] = useState(false);
+  const [copiedKey, setCopiedKey] = useState(null);
+  const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const endRef = useRef(null);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, open]);
+  }, [messages, open, typing]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const sendMessage = (text) => {
     const trimmed = text.trim();
     if (!trimmed) return;
-    setMessages((prev) => [
-      ...prev,
-      { role: "user", text: trimmed },
-      { role: "bot", text: getBotReply(trimmed) },
-    ]);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+
+    setMessages((prev) => [...prev, { role: "user", text: trimmed }]);
     setInput("");
+    setTyping(true);
+
+    timerRef.current = window.setTimeout(() => {
+      const reply = getBotReply(trimmed);
+      setMessages((prev) => [...prev, { role: "bot", ...reply }]);
+      setTyping(false);
+    }, 420);
+  };
+
+  const resetChat = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    setTyping(false);
+    setMessages([INITIAL_MESSAGE]);
+  };
+
+  const handleAction = async (action, key) => {
+    if (action.type === "prompt") {
+      sendMessage(action.value);
+      return;
+    }
+    if (action.type === "scroll") {
+      const el = document.getElementById(action.target);
+      el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.innerWidth <= 680) setOpen(false);
+      return;
+    }
+    if (action.type === "copy") {
+      try {
+        await navigator.clipboard.writeText(action.value);
+        setCopiedKey(key);
+        window.setTimeout(() => setCopiedKey(null), 1800);
+      } catch {
+        // Clipboard unavailable
+      }
+    }
   };
 
   const handleSubmit = (event) => {
@@ -410,17 +539,29 @@ export default function RobotChatbot() {
                 <span className="robot-status-dot" aria-hidden="true" />
                 <div>
                   <strong>Jet Assistant</strong>
-                  <span>Ask about my portfolio</span>
+                  <span>Online · Usually replies instantly</span>
                 </div>
               </div>
-              <button
-                type="button"
-                className="robot-chat-close"
-                onClick={() => setOpen(false)}
-                aria-label="Close chat"
-              >
-                <X className="size-4" aria-hidden="true" />
-              </button>
+              <div className="robot-header-actions">
+                <button
+                  type="button"
+                  className="robot-chat-close"
+                  onClick={resetChat}
+                  aria-label="Reset conversation"
+                  title="Reset chat"
+                >
+                  <RotateCcw className="size-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="robot-chat-close"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close chat"
+                  title="Close"
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              </div>
             </header>
 
             <div className="robot-chat-messages">
@@ -430,8 +571,65 @@ export default function RobotChatbot() {
                   className={`robot-chat-bubble ${msg.role === "user" ? "is-user" : "is-bot"}`}
                 >
                   {renderMessageText(msg.text)}
+                  {msg.actions && msg.actions.length > 0 && (
+                    <div className="robot-action-row">
+                      {msg.actions.map((action, aIdx) => {
+                        const actionKey = `${idx}-${aIdx}`;
+                        if (action.type === "link") {
+                          return (
+                            <a
+                              key={actionKey}
+                              className="robot-action-btn"
+                              href={action.href}
+                              target={action.external ? "_blank" : undefined}
+                              rel={action.external ? "noopener noreferrer" : undefined}
+                            >
+                              {action.href.startsWith("mailto:")
+                                ? <Mail className="size-3" aria-hidden="true" />
+                                : <ExternalLink className="size-3" aria-hidden="true" />}
+                              {action.label}
+                            </a>
+                          );
+                        }
+                        if (action.type === "copy") {
+                          const isCopied = copiedKey === actionKey;
+                          return (
+                            <button
+                              key={actionKey}
+                              type="button"
+                              className="robot-action-btn"
+                              onClick={() => handleAction(action, actionKey)}
+                            >
+                              {isCopied
+                                ? <Check className="size-3" aria-hidden="true" />
+                                : <Copy className="size-3" aria-hidden="true" />}
+                              {isCopied ? "Copied!" : action.label}
+                            </button>
+                          );
+                        }
+                        return (
+                          <button
+                            key={actionKey}
+                            type="button"
+                            className="robot-action-btn"
+                            onClick={() => handleAction(action, actionKey)}
+                          >
+                            <ArrowDownRight className="size-3" aria-hidden="true" />
+                            {action.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               ))}
+              {typing && (
+                <div className="robot-chat-bubble is-bot robot-typing" aria-label="Assistant is typing">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              )}
               <div ref={endRef} />
             </div>
 
@@ -453,7 +651,7 @@ export default function RobotChatbot() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask anything..."
+                placeholder="Ask about projects, skills, or hiring..."
                 aria-label="Ask the portfolio assistant"
               />
               <button type="submit" aria-label="Send message">
