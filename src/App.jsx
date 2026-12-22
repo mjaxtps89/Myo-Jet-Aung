@@ -579,10 +579,6 @@ function Featured() {
             </RevealCard>
           ))}
         </div>
-        <div className="featured-stack">
-          <span>WEB</span><i />
-          <span>React</span><span>APIs</span><span>Databases</span><span>IT operations</span>
-        </div>
       </div>
     </section>
   );
