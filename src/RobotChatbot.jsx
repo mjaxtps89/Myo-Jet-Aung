@@ -12,6 +12,8 @@ import {
   ArrowDownRight,
 } from "lucide-react";
 import * as THREE from "three";
+import { TECH_DETAILS } from "./techDetails.js";
+import { toTechSlug } from "./TechDetailPage.jsx";
 
 const EMAIL = "zmyujatawng@gmail.com";
 const TELEGRAM_URL = "https://t.me/jetjetofficial2";
@@ -40,6 +42,52 @@ function getBotReply(rawInput) {
   if (!q) {
     return {
       text: "Ask me anything about Myo Jet Aung, his skills, projects, experience, education, or how to work together!",
+    };
+  }
+
+  if (q === "/clear" || q === "clear chat" || q === "reset chat") {
+    return {
+      text: "Click the **Reset** button at the top right of this chat window to clear the conversation.",
+    };
+  }
+
+  if (q === "/help" || q === "help") {
+    return {
+      text: [
+        "Here are some quick commands & topics you can try:",
+        "• **projects** — Explore Myo Jet Aung's featured builds",
+        "• **skills** — See his frontend, backend & tools stack",
+        "• **hire** — Availability & collaboration details",
+        "• **contact** — Email, phone, Telegram & Viber",
+        "• **Ask about any tool** (e.g. *React*, *Python*, *HTML5*, *Supabase*) to jump straight to its guide page!",
+      ].join("\n"),
+      actions: [
+        { label: "Projects", type: "prompt", value: "Show his projects" },
+        { label: "Skills", type: "prompt", value: "What are his skills?" },
+        { label: "Contact", type: "prompt", value: "How to contact him?" },
+      ],
+    };
+  }
+
+  const matchedTech = Object.entries(TECH_DETAILS).find(([techName]) => {
+    const lower = techName.toLowerCase();
+    const base = lower.replace(/\.js$/, "").replace(/5$|3$/, "");
+    return q.includes(lower) || (base.length >= 3 && new RegExp(`\\b${base}\\b`).test(q));
+  });
+
+  if (matchedTech && !/(project|portfolio|work|skill|stack|all)/.test(q)) {
+    const [techName, detail] = matchedTech;
+    return {
+      text: [
+        `**${techName}** *(${detail.category})*`,
+        detail.summary,
+        `Used for: ${detail.usedFor.slice(0, 3).join(", ")}.`,
+      ].join("\n"),
+      actions: [
+        { label: `Open ${techName} Guide`, type: "navigate", href: `/tech/${toTechSlug(techName)}` },
+        { label: "Official Docs", type: "link", href: detail.docs, external: true },
+        { label: "All Skills", type: "scroll", target: "skills" },
+      ],
     };
   }
 
@@ -503,6 +551,13 @@ export default function RobotChatbot() {
     if (action.type === "scroll") {
       const el = document.getElementById(action.target);
       el?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.innerWidth <= 680) setOpen(false);
+      return;
+    }
+    if (action.type === "navigate") {
+      window.history.pushState({}, "", action.href);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (window.innerWidth <= 680) setOpen(false);
       return;
     }

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://myojetaung.vercel.app/sitemap.xml
+Sitemap: https://myo-jet-aung.vercel.app/sitemap.xml

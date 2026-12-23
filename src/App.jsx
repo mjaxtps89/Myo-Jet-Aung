@@ -9,6 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 import LoadingScreen from "./LoadingScreen.jsx";
+import TechDetailPage, { toTechSlug } from "./TechDetailPage.jsx";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -511,8 +512,8 @@ function SectionHeading({ number, label, title, description }) {
       className="section-heading"
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.5 }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.45 }}
     >
       <p className="section-kicker"><span>{number}</span>{label}</p>
       <h2>{title}</h2>
@@ -528,8 +529,8 @@ function RevealCard({ className, children, delay = 0 }) {
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       whileHover={{ y: -3 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, delay }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.4, delay }}
     >
       {children}
     </motion.article>
@@ -562,7 +563,7 @@ function Featured() {
   ];
 
   return (
-    <section className="numbered-section section-band" id="featured" data-number="02">
+    <section className="numbered-section section-band" id="featured">
       <div className="section-inner page-width" data-number="02">
         <SectionHeading
           number="02"
@@ -615,7 +616,7 @@ function Services() {
   ];
 
   return (
-    <section className="numbered-section section-band" id="services" data-number="04">
+    <section className="numbered-section section-band" id="services">
       <div className="section-inner page-width" data-number="04">
         <SectionHeading
           number="04"
@@ -657,7 +658,7 @@ function Services() {
 
 function Work() {
   return (
-    <section className="numbered-section section-default" id="projects" data-number="07">
+    <section className="numbered-section section-default" id="projects">
       <div className="section-inner page-width" data-number="07">
         <SectionHeading
           number="07"
@@ -696,7 +697,7 @@ function Work() {
 
 function Experience() {
   return (
-    <section className="numbered-section section-band" id="experience" data-number="06">
+    <section className="numbered-section section-band" id="experience">
       <div className="section-inner page-width" data-number="06">
         <SectionHeading
           number="06"
@@ -792,7 +793,7 @@ function VisitorCounter() {
 
 function About() {
   return (
-    <section className="numbered-section section-band" id="about" data-number="03">
+    <section className="numbered-section section-band" id="about">
       <div className="section-inner page-width" data-number="03">
         <SectionHeading
           number="03"
@@ -830,7 +831,7 @@ function About() {
 
 function Education() {
   return (
-    <section className="numbered-section section-band" id="education" data-number="08">
+    <section className="numbered-section section-band" id="education">
       <div className="section-inner page-width" data-number="08">
         <SectionHeading
           number="08"
@@ -976,7 +977,7 @@ function EducationArtwork({ type }) {
   );
 }
 
-function Skills() {
+function Skills({ onNavigate }) {
   const technologies = [
     { name: "HTML5", logo: siHtml5 },
     { name: "CSS3", logo: siCss },
@@ -1008,7 +1009,7 @@ function Skills() {
   ];
 
   return (
-    <section className="numbered-section section-band" id="skills" data-number="05">
+    <section className="numbered-section section-band" id="skills">
       <div className="section-inner page-width" data-number="05">
         <SectionHeading
           number="05"
@@ -1033,30 +1034,50 @@ function Skills() {
                     <h3>{group.title}</h3>
                     <p>{group.description}</p>
                   </div>
-                  <b>{String(group.technologies.length).padStart(2, "0")}</b>
+                  <b>{String(index + 1).padStart(2, "0")}</b>
                 </div>
                 <div className="skill-group-list">
-                  {group.technologies.map(({ name, logo, lucide: LucideIcon }) => (
-                    <span className="technology-chip" key={name}>
-                      {LucideIcon ? (
-                        <LucideIcon className="technology-logo technology-logo-lucide" aria-hidden="true" />
-                      ) : (
-                        <svg
-                          className="technology-logo"
-                          viewBox="0 0 24 24"
-                          aria-hidden="true"
-                          style={{
-                            color: ["0A0A0A", "181717", "000000"].includes(logo.hex.toUpperCase())
-                              ? "#f3f4f8"
-                              : `#${logo.hex}`,
-                          }}
-                        >
-                          <path d={logo.path} />
-                        </svg>
-                      )}
-                      {name}
-                    </span>
-                  ))}
+                  {group.technologies.map(({ name, logo, lucide: LucideIcon }) => {
+                    const href = `/tech/${toTechSlug(name)}`;
+                    return (
+                      <a
+                        href={href}
+                        className="technology-chip technology-chip-link"
+                        key={name}
+                        onClick={(event) => {
+                          if (
+                            event.metaKey ||
+                            event.ctrlKey ||
+                            event.shiftKey ||
+                            event.altKey ||
+                            event.button !== 0
+                          ) {
+                            return;
+                          }
+                          event.preventDefault();
+                          onNavigate(href);
+                        }}
+                      >
+                        {LucideIcon ? (
+                          <LucideIcon className="technology-logo technology-logo-lucide" aria-hidden="true" />
+                        ) : (
+                          <svg
+                            className="technology-logo"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            style={{
+                              color: ["0A0A0A", "181717", "000000"].includes(logo.hex.toUpperCase())
+                                ? "#f3f4f8"
+                                : `#${logo.hex}`,
+                            }}
+                          >
+                            <path d={logo.path} />
+                          </svg>
+                        )}
+                        {name}
+                      </a>
+                    );
+                  })}
                 </div>
               </RevealCard>
             );
@@ -1126,8 +1147,41 @@ function Contact() {
     }
   }
 
+  function handleMessengerSend(channel, buttonElement) {
+    const form = buttonElement?.closest("form");
+    if (!form || !form.reportValidity()) return;
+
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const reason = String(formData.get("reason") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const fullText = `Name: ${name}\nEmail: ${email}\nReason: ${reason}\n\n${message}`;
+    const encoded = encodeURIComponent(fullText);
+
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(fullText).catch(() => undefined);
+    }
+
+    if (channel === "telegram") {
+      track("contact_submit", { status: "telegram" });
+      window.open(`https://t.me/jetjetofficial2?text=${encoded}`, "_blank", "noopener,noreferrer");
+      setStatus({
+        type: "success",
+        message: "Opening Telegram with your message ready to send (also copied to clipboard).",
+      });
+    } else {
+      track("contact_submit", { status: "viber" });
+      window.location.href = `viber://chat?number=%2B959673636576&draft=${encoded}`;
+      setStatus({
+        type: "success",
+        message: "Opening Viber with your message (also copied to clipboard in case you need to paste it).",
+      });
+    }
+  }
+
   return (
-    <section className="numbered-section contact-section" id="contact" data-number="09">
+    <section className="numbered-section contact-section" id="contact">
       <div className="page-width contact-inner" data-number="09">
         <SectionHeading
           number="09"
@@ -1161,10 +1215,26 @@ function Contact() {
             </label>
           </div>
           <div className="contact-form-submit">
-            <button className="button button-red" type="submit" disabled={sending}>
-              <Send className="size-4" aria-hidden="true" />
-              {sending ? "Sending..." : "Send message"}
-            </button>
+            <div className="contact-submit-actions">
+              <button className="button button-red" type="submit" disabled={sending}>
+                <Send className="size-4" aria-hidden="true" />
+                {sending ? "Sending..." : "Send message"}
+              </button>
+              <button
+                className="button contact-messenger-btn is-telegram"
+                type="button"
+                onClick={(event) => handleMessengerSend("telegram", event.currentTarget)}
+              >
+                <BrandIcon icon={siTelegram} /> Telegram
+              </button>
+              <button
+                className="button contact-messenger-btn is-viber"
+                type="button"
+                onClick={(event) => handleMessengerSend("viber", event.currentTarget)}
+              >
+                <BrandIcon icon={siViber} /> Viber
+              </button>
+            </div>
             <p className="contact-form-status" role="status" aria-live="polite" data-status={status.type}>
               {status.message}
             </p>
@@ -1198,6 +1268,33 @@ const HOLIDAY_LIGHTS = Array.from({ length: 18 }, (_, i) => ({
 
 export default function App() {
   const activeSection = useActiveSection();
+  const [pathname, setPathname] = useState("/");
+
+  useEffect(() => {
+    setPathname(window.location.pathname || "/");
+    const onPopState = () => setPathname(window.location.pathname || "/");
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  const navigate = (to) => {
+    const [rawPath, hash] = to.split("#");
+    const nextPath = rawPath || "/";
+    window.history.pushState({}, "", to);
+    setPathname(nextPath);
+    if (hash) {
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const techSlug = pathname.startsWith("/tech/")
+    ? decodeURIComponent(pathname.slice("/tech/".length)).replace(/\/+$/, "")
+    : null;
 
   useEffect(() => {
     const handleClick = (event) => {
@@ -1234,49 +1331,25 @@ export default function App() {
         yoyo: true,
         repeat: -1,
       });
-
-      gsap.utils.toArray(".section-heading").forEach((heading) => {
-        gsap.from(heading, {
-          y: 24,
-          opacity: 0,
-          duration: 0.65,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: heading,
-            start: "top 86%",
-            once: true,
-          },
-        });
-      });
-
-      gsap.from(".project-card", {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".projects-grid",
-          start: "top 84%",
-          once: true,
-        },
-      });
     });
 
     return () => ctx.revert();
   }, []);
-  const [loading, setLoading] = useState(() => {
-    if (typeof window === "undefined") return true;
+  const [loading, setLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
     try {
-      return !(
+      if (
         window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         window.sessionStorage.getItem("mja_portfolio_loaded")
-      );
+      ) {
+        setLoading(false);
+      }
     } catch {
-      return true;
+      // Storage can be unavailable in private browsing.
     }
-  });
-  const [progress, setProgress] = useState(0);
+  }, []);
 
   useEffect(() => {
     if (!loading) return undefined;
@@ -1345,18 +1418,22 @@ export default function App() {
       </div>
       <Snowfall />
       <Navbar activeSection={activeSection} />
-      <PageIndicator activeSection={activeSection} />
-      <main>
-        <Hero />
-        <Featured />
-        <About />
-        <Services />
-        <Skills />
-        <Experience />
-        <Work />
-        <Education />
-        <Contact />
-      </main>
+      {!techSlug && <PageIndicator activeSection={activeSection} />}
+      {techSlug ? (
+        <TechDetailPage slug={techSlug} onNavigate={navigate} />
+      ) : (
+        <main>
+          <Hero />
+          <Featured />
+          <About />
+          <Services />
+          <Skills onNavigate={navigate} />
+          <Experience />
+          <Work />
+          <Education />
+          <Contact />
+        </main>
+      )}
       <footer className="site-footer page-width">
         <p>
           © {new Date().getFullYear()} Myo Jet Aung

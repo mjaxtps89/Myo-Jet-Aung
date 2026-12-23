@@ -4,7 +4,7 @@ import { createServer, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
-const SITE_URL = "https://myojetaung.vercel.app";
+const SITE_URL = "https://myo-jet-aung.vercel.app";
 const SITE_NAME = "Myo Jet Aung";
 const SITE_TITLE = "Myo Jet Aung — Full-Stack Developer & IT Executive | Portfolio";
 const SITE_DESCRIPTION =

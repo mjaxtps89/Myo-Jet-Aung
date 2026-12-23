@@ -57,10 +57,10 @@
       "has": [
         {
           "type": "host",
-          "value": "www.myojetaung.vercel.app"
+          "value": "www.myo-jet-aung.vercel.app"
         }
       ],
-      "destination": "https://myojetaung.vercel.app/:path*",
+      "destination": "https://myo-jet-aung.vercel.app/:path*",
       "permanent": true
     }
   ],
