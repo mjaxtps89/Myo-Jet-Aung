@@ -3,7 +3,6 @@ import { Analytics, track } from "@vercel/analytics/react";
 import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import pkg from "../package.json";
 import RobotChatbot from "./RobotChatbot.jsx";
-import Snowfall from "./Snowfall.jsx";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -267,6 +266,9 @@ function Navbar({ activeSection }) {
         <span style={{ width: `${scrollProgress}%` }} />
       </div>
       <nav className="navbar" aria-label="Main navigation">
+        <a href="#home" className="mobile-nav-brand" onClick={closeMenu}>
+          <span className="mobile-nav-name">Myo Jet Aung</span>
+        </a>
         <div className="primary-nav">
           {navigation.map(([, label, target]) => (
             <a
@@ -279,18 +281,23 @@ function Navbar({ activeSection }) {
             </a>
           ))}
         </div>
-        <button
-          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
-          type="button"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="site-menu"
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen
-            ? <X className="size-5" aria-hidden="true" />
-            : <Menu className="size-5" aria-hidden="true" />}
-        </button>
+        <div className="mobile-nav-right">
+          <span className="site-version mobile-nav-version" aria-label={`Website version ${pkg.version}`}>
+            v{pkg.version}
+          </span>
+          <button
+            className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen
+              ? <X className="size-5" aria-hidden="true" />
+              : <Menu className="size-5" aria-hidden="true" />}
+          </button>
+        </div>
       </nav>
       <AnimatePresence>
         {menuOpen && (
@@ -1430,7 +1437,6 @@ export default function App() {
           />
         ))}
       </div>
-      <Snowfall />
       <ScrollProgressBar />
       <Navbar activeSection={activeSection} />
       {!techSlug && <PageIndicator activeSection={activeSection} />}
@@ -1450,18 +1456,63 @@ export default function App() {
         </main>
       )}
       <footer className="site-footer page-width">
-        <p>
-          © {new Date().getFullYear()} Myo Jet Aung
-          <span className="site-version" aria-label={`Website version ${pkg.version}`}>
-            v{pkg.version}
-          </span>
-        </p>
-        <nav className="footer-links" aria-label="Quick links">
-          <a href="#home">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <div className="footer-grid">
+          <div className="footer-brand">
+            <strong>Myo Jet Aung</strong>
+            <p>Full-Stack Developer &amp; IT Executive building clean, practical web applications from Yangon, Myanmar.</p>
+            <span className="site-version" aria-label={`Website version ${pkg.version}`}>
+              v{pkg.version}
+            </span>
+          </div>
+
+          <nav className="footer-col" aria-label="Quick links">
+            <h3>Quick Links</h3>
+            <div className="footer-col-links">
+              <a href="#home">Home</a>
+              <a href="#about">About</a>
+              <a href="#services">Services</a>
+              <a href="#skills">Skills</a>
+              <a href="#experience">Experience</a>
+              <a href="#projects">Projects</a>
+              <a href="#education">Education</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+
+          <div className="footer-col">
+            <h3>Connect</h3>
+            <div className="footer-col-links">
+              <a href="mailto:zmyujatawng@gmail.com">
+                <Mail className="size-3.5" aria-hidden="true" /> zmyujatawng@gmail.com
+              </a>
+              <a href="tel:+959673636576">
+                <Phone className="size-3.5" aria-hidden="true" /> +959 673 636 576
+              </a>
+              <a href="https://t.me/jetjetofficial2" target="_blank" rel="noopener noreferrer">
+                <BrandIcon icon={siTelegram} /> Telegram
+              </a>
+              <a href="viber://chat?number=%2B959673636576">
+                <BrandIcon icon={siViber} /> Viber · @Jetjet187
+              </a>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h3>Details</h3>
+            <div className="footer-col-links">
+              <span className="footer-detail-item">
+                <MapPin className="size-3.5" aria-hidden="true" /> Yangon, Myanmar
+              </span>
+              <span className="footer-detail-item">Available for freelance &amp; collaborations</span>
+              <a href="#contact">Start a project</a>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} Myo Jet Aung. All rights reserved.</p>
+          <a href="#home" className="footer-back-top">Back to top ↑</a>
+        </div>
       </footer>
       <RobotChatbot />
       <Analytics />
