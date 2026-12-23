@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Analytics, track } from "@vercel/analytics/react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import pkg from "../package.json";
 import RobotChatbot from "./RobotChatbot.jsx";
 import Snowfall from "./Snowfall.jsx";
@@ -23,6 +23,7 @@ import {
   Phone,
   ServerCog,
   Send,
+  User,
   Users,
   Workflow,
   Wrench,
@@ -802,7 +803,9 @@ function About() {
         />
         <article className="about-card">
           <div className="about-card-heading">
-            <span className="service-icon" aria-hidden="true">M.</span>
+            <span className="service-icon" aria-hidden="true">
+              <User className="size-5" />
+            </span>
             <div><strong>A little background</strong><span>Developer · IT operations</span></div>
           </div>
           <div className="about-card-copy">
@@ -1266,6 +1269,17 @@ const HOLIDAY_LIGHTS = Array.from({ length: 18 }, (_, i) => ({
   delay: `${(i * 0.28).toFixed(2)}s`,
 }));
 
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
+  return <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />;
+}
+
 export default function App() {
   const activeSection = useActiveSection();
   const [pathname, setPathname] = useState("/");
@@ -1417,6 +1431,7 @@ export default function App() {
         ))}
       </div>
       <Snowfall />
+      <ScrollProgressBar />
       <Navbar activeSection={activeSection} />
       {!techSlug && <PageIndicator activeSection={activeSection} />}
       {techSlug ? (

@@ -447,10 +447,15 @@ function RobotCanvas({ isOpen, isHovered }) {
     const tip = pomPom;
 
     const onMouseMove = (event) => {
-      stateRef.current.mx = (event.clientX / window.innerWidth) * 2 - 1;
-      stateRef.current.my = (event.clientY / window.innerHeight) * 2 - 1;
+      const rect = mount.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const dx = (event.clientX - centerX) / Math.max(window.innerWidth * 0.5, 1);
+      const dy = (event.clientY - centerY) / Math.max(window.innerHeight * 0.5, 1);
+      stateRef.current.mx = Math.max(-1, Math.min(1, dx));
+      stateRef.current.my = Math.max(-1, Math.min(1, dy));
     };
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    window.addEventListener("pointermove", onMouseMove, { passive: true });
 
     let frameId = 0;
     const clock = new THREE.Clock();
@@ -458,15 +463,15 @@ function RobotCanvas({ isOpen, isHovered }) {
     const animate = () => {
       frameId = window.requestAnimationFrame(animate);
       const t = clock.getElapsedTime();
-      const { isHovered: hovered, isOpen: open, mx, my } = stateRef.current;
+      const { isHovered: hovered, mx, my } = stateRef.current;
 
       robot.position.y = Math.sin(t * 2.1) * 0.08 + (hovered ? 0.06 : 0);
 
-      const targetRotY = open ? -0.18 : mx * 0.32;
-      const targetRotX = open ? -0.08 : my * 0.14;
-      head.rotation.y += (targetRotY - head.rotation.y) * 0.08;
-      head.rotation.x += (targetRotX - head.rotation.x) * 0.08;
-      robot.rotation.y = Math.sin(t * 0.8) * 0.08;
+      const targetRotY = mx * 0.65;
+      const targetRotX = my * 0.4;
+      head.rotation.y += (targetRotY - head.rotation.y) * 0.12;
+      head.rotation.x += (targetRotX - head.rotation.x) * 0.12;
+      robot.rotation.y += (mx * 0.18 - robot.rotation.y) * 0.06;
 
       const blinkCycle = t % 4.2;
       const eyeScaleY = blinkCycle > 4.02 ? 0.15 : 1;
@@ -482,7 +487,7 @@ function RobotCanvas({ isOpen, isHovered }) {
 
     return () => {
       window.cancelAnimationFrame(frameId);
-      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("pointermove", onMouseMove);
       renderer.dispose();
       whiteShell.dispose();
       darkMetal.dispose();
