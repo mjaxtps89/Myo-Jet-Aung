@@ -201,7 +201,7 @@ sudo systemctl status nginx`,
     summary: "An API platform for designing, testing, debugging, and documenting HTTP endpoints.",
     usedFor: ["Testing REST APIs", "Inspecting JSON responses", "Saving API collections", "Checking auth headers"],
     concepts: ["GET/POST/PUT/DELETE requests", "Headers & Authorization", "Environments & variables", "Status codes & response times"],
-    code: `GET https://portfolio-mjaxtps89.vercel.app/rss.xml
+    code: `GET https://myojetaung.vercel.app/rss.xml
 Status: 200 OK`,
     docs: "https://learning.postman.com/docs/",
   },

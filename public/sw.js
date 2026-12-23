@@ -1,8 +1,10 @@
-const CACHE_NAME = "mja-portfolio-v1";
+const CACHE_NAME = "mja-portfolio-v3";
 const APP_SHELL = [
   "/",
   "/site.webmanifest",
+  "/profile-cutout.webp",
   "/profile-cutout.png",
+  "/og-image.png",
   "/android-chrome-192x192.png",
   "/android-chrome-512x512.png",
   "/favicon-32x32.png",

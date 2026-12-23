@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Mountains+of+Christmas:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
 
 :root {
   color: #f5eff8;
@@ -10,7 +10,8 @@
   --muted-dim: #84778e;
   --line: rgba(224, 197, 242, 0.15);
   --panel: rgba(163, 60, 241, 0.08);
-  --font-sans: "Aptos", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-sans);
 }
 
 html {
@@ -2995,7 +2996,7 @@ body {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.72);
   color: #51436d;
-  font: 700 8px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  font: 700 8px/1.2 var(--font-sans);
   letter-spacing: 0.08em;
   backdrop-filter: blur(8px);
 }
@@ -4943,7 +4944,7 @@ body {
 
 .visitor-stat-index {
   color: #ff6b57;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -4952,7 +4953,7 @@ body {
 .visitor-stat-label {
   margin: 0 0 6px;
   color: #9b9999;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -4962,7 +4963,7 @@ body {
 .visitor-stat-value {
   display: block;
   color: #ffe2dc;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -4979,7 +4980,7 @@ body {
   border: 1px solid rgba(229, 184, 75, 0.32);
   background: rgba(229, 184, 75, 0.1);
   color: #f3c96b;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -4988,9 +4989,9 @@ body {
 
 /* Christmas Festive Typography */
 :root {
-  --font-sans: "DM Sans", "Segoe UI", Arial, sans-serif;
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-festive: "Mountains of Christmas", "Playfair Display", Georgia, serif;
+  --font-sans: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-festive: var(--font-sans);
 }
 
 body,
@@ -5002,9 +5003,13 @@ a {
   font-family: var(--font-sans);
 }
 
-.hero h1,
+.hero h1 {
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0.02em;
+}
+
 .loader-title {
-  font-family: var(--font-festive) !important;
+  font-family: var(--font-sans) !important;
   letter-spacing: 0.02em;
 }
 
@@ -5015,12 +5020,17 @@ a {
 .experience-card h3,
 .about-card strong,
 .role-line {
-  font-family: var(--font-display) !important;
+  font-family: var(--font-sans) !important;
 }
 
-.hero-kicker,
+.hero-kicker {
+  font-family: var(--font-sans) !important;
+  font-size: 1.05em;
+  letter-spacing: 0.08em;
+}
+
 .loader-greeting {
-  font-family: var(--font-festive) !important;
+  font-family: var(--font-sans) !important;
   font-size: 1.05em;
   letter-spacing: 0.08em;
 }

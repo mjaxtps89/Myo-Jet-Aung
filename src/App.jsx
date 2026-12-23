@@ -4,7 +4,6 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import pkg from "../package.json";
 import RobotChatbot from "./RobotChatbot.jsx";
 import Snowfall from "./Snowfall.jsx";
-import { TECH_DETAILS } from "./techDetails.js";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -13,7 +12,6 @@ import LoadingScreen from "./LoadingScreen.jsx";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   Code2,
   Database,
   FileSpreadsheet,
@@ -21,12 +19,9 @@ import {
   Mail,
   MapPin,
   Menu,
-  MessageSquare,
   Phone,
   ServerCog,
   Send,
-  Tag,
-  User,
   Users,
   Workflow,
   Wrench,
@@ -442,11 +437,18 @@ function Hero() {
       >
         <span className="hero-watermark" aria-hidden="true">M.</span>
         <div className="portrait-glow" aria-hidden="true" />
-        <img
-          className="hero-portrait"
-          src="/profile-cutout.png"
-          alt="Portrait of Myo Jet Aung"
-        />
+        <picture>
+          <source srcSet="/profile-cutout.webp" type="image/webp" />
+          <img
+            className="hero-portrait"
+            src="/profile-cutout.png"
+            width="768"
+            height="1025"
+            fetchPriority="high"
+            decoding="async"
+            alt="Portrait of Myo Jet Aung"
+          />
+        </picture>
         <div className="floating-tech-logos" aria-hidden="true">
           {heroTechnologyIcons.map(({ icon, left, top, delay }) => (
             <span
@@ -739,11 +741,29 @@ function VisitorCounter() {
       }
     };
 
-    fetch("https://api.counterapi.dev/v1/myojetaung-portfolio/visits/up")
+    try {
+      const cached = window.sessionStorage.getItem(storageKey);
+      if (cached) {
+        setCount(Number(cached));
+        return undefined;
+      }
+    } catch {
+      // Storage can be unavailable in private browsing.
+    }
+
+    fetch("/api/visitors")
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error("failed"))))
       .then((data) => {
-        if (active && typeof data?.count === "number") {
+        if (!active) return;
+        if (typeof data?.count === "number") {
           setCount(data.count);
+          try {
+            window.sessionStorage.setItem(storageKey, String(data.count));
+            window.sessionStorage.setItem(countedKey, "1");
+            window.localStorage.setItem(storageKey, String(data.count));
+          } catch {
+            // Ignore storage failures.
+          }
         } else {
           updateLocalFallback();
         }
@@ -779,50 +799,29 @@ function About() {
           label="About"
           title={<>Technical curiosity.<br /><span>Practical thinking.</span></>}
         />
-        <div className="about-bento">
-          <article className="about-card about-card--lead">
-            <div className="about-card-heading">
-              <span className="service-icon" aria-hidden="true">
-                <User className="size-5" />
-              </span>
-              <div>
-                <strong>Full-Stack Developer & AI Creator</strong>
-                <span>Yangon, Myanmar</span>
-              </div>
-            </div>
-            <p className="about-lead-text">
-              I build clean web apps, APIs, and practical AI tools—backed by an
-              IT support background focused on real workflows and reliable systems.
-            </p>
-            <div className="strengths">
-              <span>Problem-solving</span><span>Communication</span><span>Teamwork</span>
-              <span>Adaptability</span><span>Creativity</span><span>Organization</span>
-            </div>
-          </article>
-          <div className="about-pillars">
-            <div className="about-pillar">
-              <Code2 className="about-pillar-icon" aria-hidden="true" />
-              <div>
-                <strong>Full-Stack Dev</strong>
-                <span>React UIs, APIs &amp; databases</span>
-              </div>
-            </div>
-            <div className="about-pillar">
-              <ServerCog className="about-pillar-icon" aria-hidden="true" />
-              <div>
-                <strong>IT Operations</strong>
-                <span>Systems, networks &amp; support</span>
-              </div>
-            </div>
-            <div className="about-pillar">
-              <Globe className="about-pillar-icon" aria-hidden="true" />
-              <div>
-                <strong>AI &amp; Web Tools</strong>
-                <span>Practical everyday automation</span>
-              </div>
-            </div>
+        <article className="about-card">
+          <div className="about-card-heading">
+            <span className="service-icon" aria-hidden="true">M.</span>
+            <div><strong>A little background</strong><span>Developer · IT operations</span></div>
           </div>
-        </div>
+          <div className="about-card-copy">
+            <p>
+              I’m a full-stack developer and AI creator based in Yangon. My
+              background in IT support taught me to look beyond the error
+              message and understand the people, systems, and workflows around
+              a problem.
+            </p>
+            <p>
+              Today, I bring that perspective to web development—from React
+              interfaces and APIs to relational data—and build practical
+              applications for everyday needs.
+            </p>
+          </div>
+          <div className="strengths">
+            <span>Problem-solving</span><span>Communication</span><span>Teamwork</span>
+            <span>Adaptability</span><span>Creativity</span><span>Organization</span>
+          </div>
+        </article>
         <VisitorCounter />
       </div>
     </section>
@@ -978,13 +977,6 @@ function EducationArtwork({ type }) {
 }
 
 function Skills() {
-  const [selectedTech, setSelectedTech] = useState(null);
-
-  useEffect(() => {
-    document.body.classList.toggle("tech-modal-open", Boolean(selectedTech));
-    return () => document.body.classList.remove("tech-modal-open");
-  }, [selectedTech]);
-
   const technologies = [
     { name: "HTML5", logo: siHtml5 },
     { name: "CSS3", logo: siCss },
@@ -1041,16 +1033,11 @@ function Skills() {
                     <h3>{group.title}</h3>
                     <p>{group.description}</p>
                   </div>
-                  <b>{String(index + 1).padStart(2, "0")}</b>
+                  <b>{String(group.technologies.length).padStart(2, "0")}</b>
                 </div>
                 <div className="skill-group-list">
                   {group.technologies.map(({ name, logo, lucide: LucideIcon }) => (
-                    <button
-                      type="button"
-                      className="technology-chip technology-chip-btn"
-                      key={name}
-                      onClick={() => setSelectedTech({ name, logo, lucide: LucideIcon, details: TECH_DETAILS[name] })}
-                    >
+                    <span className="technology-chip" key={name}>
                       {LucideIcon ? (
                         <LucideIcon className="technology-logo technology-logo-lucide" aria-hidden="true" />
                       ) : (
@@ -1068,7 +1055,7 @@ function Skills() {
                         </svg>
                       )}
                       {name}
-                    </button>
+                    </span>
                   ))}
                 </div>
               </RevealCard>
@@ -1076,97 +1063,6 @@ function Skills() {
           })}
         </div>
       </div>
-      <AnimatePresence>
-        {selectedTech && (
-          <motion.div
-            className="tech-page-overlay"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${selectedTech.name} learning guide`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedTech(null)}
-          >
-            <motion.article
-              className="tech-page-card"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="tech-page-top">
-                <button
-                  type="button"
-                  className="tech-page-back"
-                  onClick={() => setSelectedTech(null)}
-                >
-                  ← Back to Skills
-                </button>
-                <button
-                  type="button"
-                  className="tech-page-close"
-                  onClick={() => setSelectedTech(null)}
-                  aria-label="Close"
-                >
-                  <X className="size-5" aria-hidden="true" />
-                </button>
-              </div>
-              <div className="tech-page-header">
-                <span className="service-icon" aria-hidden="true">
-                  {selectedTech.lucide ? (
-                    <selectedTech.lucide className="size-6" />
-                  ) : (
-                    <svg viewBox="0 0 24 24" className="size-6" fill="currentColor">
-                      <path d={selectedTech.logo.path} />
-                    </svg>
-                  )}
-                </span>
-                <div>
-                  <span className="tech-page-kicker">{selectedTech.details?.category || "Technology"}</span>
-                  <h2>{selectedTech.name}</h2>
-                </div>
-              </div>
-              <p className="tech-page-summary">{selectedTech.details?.summary}</p>
-              <div className="tech-page-grid">
-                <div className="tech-page-box">
-                  <h3>What it's used for</h3>
-                  <ul>
-                    {selectedTech.details?.usedFor.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="tech-page-box">
-                  <h3>Key concepts to learn</h3>
-                  <ul>
-                    {selectedTech.details?.concepts.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              {selectedTech.details?.code && (
-                <div className="tech-page-code">
-                  <span>Quick Example</span>
-                  <pre><code>{selectedTech.details.code}</code></pre>
-                </div>
-              )}
-              {selectedTech.details?.docs && (
-                <a
-                  className="button button-red tech-page-docs"
-                  href={selectedTech.details.docs}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Official {selectedTech.name} Docs <ArrowUpRight className="size-4" aria-hidden="true" />
-                </a>
-              )}
-            </motion.article>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 }
@@ -1174,7 +1070,6 @@ function Skills() {
 function Contact() {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
-  const [messageLength, setMessageLength] = useState(0);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -1211,7 +1106,6 @@ function Contact() {
       }
 
       form.reset();
-      setMessageLength(0);
       setStatus({
         type: "success",
         message:
@@ -1231,65 +1125,6 @@ function Contact() {
     }
   }
 
-  function buildMessengerMessage(form) {
-    const data = new FormData(form);
-    const name = String(data.get("name") || "").trim();
-    const email = String(data.get("email") || "").trim();
-    const reason = String(data.get("reason") || "").trim();
-    const message = String(data.get("message") || "").trim();
-
-    if (!message) {
-      setStatus({
-        type: "error",
-        message: "Please write your message or idea first.",
-      });
-      return null;
-    }
-
-    const lines = ["Hi Myo Jet Aung! (Sent from your Portfolio Website)"];
-    if (name) lines.push(`Name: ${name}`);
-    if (email) lines.push(`Email: ${email}`);
-    if (reason) lines.push(`Topic: ${reason}`);
-    lines.push("", message);
-    return lines.join("\n");
-  }
-
-  function handleSendTelegram(event) {
-    const form = event.currentTarget.form;
-    if (!form) return;
-    const text = buildMessengerMessage(form);
-    if (!text) return;
-
-    const url = `https://t.me/jetjetofficial2?text=${encodeURIComponent(text)}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-    setStatus({
-      type: "success",
-      message: "Opening Telegram with your message ready to send.",
-    });
-  }
-
-  async function handleSendViber(event) {
-    const form = event.currentTarget.form;
-    if (!form) return;
-    const text = buildMessengerMessage(form);
-    if (!text) return;
-
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus({
-        type: "success",
-        message: "Message copied with your website tag! Paste it in Viber to send.",
-      });
-    } catch {
-      setStatus({
-        type: "success",
-        message: "Opening Viber. Mention you came from the portfolio website!",
-      });
-    }
-
-    window.location.href = "viber://chat?number=%2B959673636576";
-  }
-
   return (
     <section className="numbered-section contact-section" id="contact" data-number="09">
       <div className="page-width contact-inner" data-number="09">
@@ -1301,91 +1136,34 @@ function Contact() {
         />
         <form className="contact-form" onSubmit={handleSubmit}>
           <div className="contact-form-fields">
-            <label className="contact-field">
-              <span className="contact-field-label">Your name</span>
-              <span className="contact-field-control">
-                <User className="contact-field-icon" aria-hidden="true" />
-                <input
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Mg"
-                  maxLength="100"
-                  required
-                />
-              </span>
+            <label>
+              Your name
+              <input name="name" type="text" autoComplete="name" maxLength="100" required />
             </label>
-            <label className="contact-field">
-              <span className="contact-field-label">Your email</span>
-              <span className="contact-field-control">
-                <Mail className="contact-field-icon" aria-hidden="true" />
-                <input
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="mg@example.com"
-                  maxLength="254"
-                  required
-                />
-              </span>
+            <label>
+              Your email
+              <input name="email" type="email" autoComplete="email" maxLength="254" required />
             </label>
-            <label className="contact-field contact-form-reason">
-              <span className="contact-field-label">What would you like to talk about?</span>
-              <span className="contact-field-control contact-field-control--select">
-                <Tag className="contact-field-icon" aria-hidden="true" />
-                <select name="reason" defaultValue="" required>
-                  <option value="" disabled>Select a reason</option>
-                  <option value="Project inquiry">Project inquiry</option>
-                  <option value="Collaboration">Collaboration</option>
-                  <option value="Question">Question</option>
-                  <option value="Other">Other</option>
-                </select>
-                <ChevronDown className="contact-field-chevron" aria-hidden="true" />
-              </span>
+            <label className="contact-form-reason">
+              What would you like to talk about?
+              <select name="reason" defaultValue="" required>
+                <option value="" disabled>Select a reason</option>
+                <option value="Project inquiry">Project inquiry</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="Question">Question</option>
+                <option value="Other">Other</option>
+              </select>
             </label>
-            <label className="contact-field contact-form-message">
-              <span className="contact-field-label-row">
-                <span className="contact-field-label">Your message</span>
-                <span className="contact-field-counter" aria-hidden="true">
-                  {messageLength} / 5000
-                </span>
-              </span>
-              <span className="contact-field-control contact-field-control--textarea">
-                <MessageSquare className="contact-field-icon" aria-hidden="true" />
-                <textarea
-                  name="message"
-                  rows="5"
-                  placeholder="Tell me about your project, timeline, or question..."
-                  maxLength="5000"
-                  onChange={(event) => setMessageLength(event.target.value.length)}
-                  required
-                />
-              </span>
+            <label className="contact-form-message">
+              Your message
+              <textarea name="message" rows="5" maxLength="5000" required />
             </label>
           </div>
           <div className="contact-form-submit">
-            <div className="contact-submit-actions">
-              <button className="button button-red" type="submit" disabled={sending}>
-                <Send className="size-4" aria-hidden="true" />
-                {sending ? "Sending..." : "Send message"}
-              </button>
-              <button
-                className="button button-outline button-telegram"
-                type="button"
-                onClick={handleSendTelegram}
-              >
-                <BrandIcon icon={siTelegram} className="size-4" />
-                Send via Telegram
-              </button>
-              <button
-                className="button button-outline button-viber"
-                type="button"
-                onClick={handleSendViber}
-              >
-                <BrandIcon icon={siViber} className="size-4" />
-                Send via Viber
-              </button>
-            </div>
+            <button className="button button-red" type="submit" disabled={sending}>
+              <Send className="size-4" aria-hidden="true" />
+              {sending ? "Sending..." : "Send message"}
+            </button>
             <p className="contact-form-status" role="status" aria-live="polite" data-status={status.type}>
               {status.message}
             </p>
@@ -1431,6 +1209,33 @@ export default function App() {
         ease: "sine.inOut",
         yoyo: true,
         repeat: -1,
+      });
+
+      gsap.utils.toArray(".section-heading").forEach((heading) => {
+        gsap.from(heading, {
+          y: 24,
+          opacity: 0,
+          duration: 0.65,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+
+      gsap.from(".project-card", {
+        y: 28,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".projects-grid",
+          start: "top 84%",
+          once: true,
+        },
       });
     });
 

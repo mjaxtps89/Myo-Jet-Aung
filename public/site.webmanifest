@@ -5,6 +5,8 @@
   "description": "Full-Stack Developer & IT Executive based in Yangon, Myanmar. Practical web experiences, systems, and IT operations.",
   "start_url": "/",
   "scope": "/",
+  "lang": "en",
+  "categories": ["portfolio", "technology", "business"],
   "display": "standalone",
   "background_color": "#06110c",
   "theme_color": "#06110c",
