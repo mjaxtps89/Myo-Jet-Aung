@@ -181,17 +181,18 @@ function virtualDocumentPlugin() {
     <meta property="og:title" content="${SITE_NAME} — Full-Stack Developer &amp; IT Executive" />
     <meta property="og:description" content="${SITE_DESCRIPTION}" />
     <meta property="og:url" content="${SITE_URL}/" />
-    <meta property="og:image" content="${SITE_URL}/android-chrome-512x512.png" />
-    <meta property="og:image:secure_url" content="${SITE_URL}/android-chrome-512x512.png" />
+    <meta property="og:image" content="${SITE_URL}/og-image.png" />
+    <meta property="og:image:secure_url" content="${SITE_URL}/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="512" />
-    <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="${SITE_NAME} favicon" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${SITE_NAME} — Full-Stack Developer and IT Executive" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${SITE_NAME} — Full-Stack Developer &amp; IT Executive" />
     <meta name="twitter:description" content="${SITE_DESCRIPTION}" />
-    <meta name="twitter:image" content="${SITE_URL}/android-chrome-512x512.png" />
-    <meta name="twitter:image:alt" content="${SITE_NAME} favicon" />
+    <meta name="twitter:image" content="${SITE_URL}/og-image.png" />
+    <meta name="twitter:image:alt" content="${SITE_NAME} — Full-Stack Developer and IT Executive" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="application/rss+xml" title="${SITE_NAME} Portfolio Updates" href="/rss.xml" />
     <link rel="shortcut icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon.ico" sizes="any" />

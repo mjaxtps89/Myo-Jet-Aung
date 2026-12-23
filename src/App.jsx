@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics, track } from "@vercel/analytics/react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import pkg from "../package.json";
 import RobotChatbot from "./RobotChatbot.jsx";
@@ -1106,6 +1106,7 @@ function Contact() {
       }
 
       form.reset();
+      track("contact_submit", { status: "success" });
       setStatus({
         type: "success",
         message:
@@ -1199,6 +1200,29 @@ export default function App() {
   const activeSection = useActiveSection();
 
   useEffect(() => {
+    const handleClick = (event) => {
+      const link = event.target?.closest?.("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("#")) {
+        track("section_navigate", { section: href.slice(1) || "home" });
+      } else if (/^https?:\/\//.test(href) && !href.startsWith(window.location.origin)) {
+        track("external_link", {
+          destination: new URL(href).hostname,
+          label: (link.textContent || "").trim().slice(0, 60),
+        });
+      } else if (href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("viber:")) {
+        track("contact_action", {
+          channel: href.startsWith("mailto:") ? "email" : href.startsWith("tel:") ? "phone" : "viber",
+        });
+      }
+    };
+
+    document.addEventListener("click", handleClick);
+    return () => document.removeEventListener("click", handleClick);
+  }, []);
+
+  useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return undefined;
 
@@ -1241,28 +1265,56 @@ export default function App() {
 
     return () => ctx.revert();
   }, []);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    if (typeof window === "undefined") return true;
+    try {
+      return !(
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        window.sessionStorage.getItem("mja_portfolio_loaded")
+      );
+    } catch {
+      return true;
+    }
+  });
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const duration = 1800;
+    if (!loading) return undefined;
+
+    const duration = 900;
     const start = performance.now();
     let frameId = 0;
+    let finishTimer = 0;
+    let lastStep = -1;
 
     const tick = (now) => {
-      const elapsed = now - start;
-      const pct = Math.min(100, (elapsed / duration) * 100);
-      setProgress(pct);
+      const pct = Math.min(100, ((now - start) / duration) * 100);
+      const step = Math.floor(pct / 5);
+      if (step !== lastStep) {
+        lastStep = step;
+        setProgress(pct);
+      }
       if (pct < 100) {
         frameId = window.requestAnimationFrame(tick);
       } else {
-        window.setTimeout(() => setLoading(false), 180);
+        setProgress(100);
+        finishTimer = window.setTimeout(() => {
+          try {
+            window.sessionStorage.setItem("mja_portfolio_loaded", "1");
+          } catch {
+            // Storage can be unavailable in private browsing.
+          }
+          setLoading(false);
+        }, 140);
       }
     };
 
     frameId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(frameId);
-  }, []);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.clearTimeout(finishTimer);
+    };
+  }, [loading]);
 
   useEffect(() => {
     if (!loading) {

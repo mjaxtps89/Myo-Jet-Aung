@@ -8,8 +8,8 @@
   "lang": "en",
   "categories": ["portfolio", "technology", "business"],
   "display": "standalone",
-  "background_color": "#06110c",
-  "theme_color": "#06110c",
+  "background_color": "#08060b",
+  "theme_color": "#08060b",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
