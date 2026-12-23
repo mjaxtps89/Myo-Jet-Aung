@@ -11,7 +11,7 @@ const SITE_DESCRIPTION =
   "Myo Jet Aung is a Full-Stack Developer and IT Executive based in Yangon, Myanmar. Explore React, Node.js, and database projects, technical skills, experience, and contact details.";
 
 const CSP_BASE =
-  "default-src 'self'; script-src 'self' https://va.vercel-scripts.com https://vercel.live; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://vercel.live; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://vercel.live; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests";
+  "default-src 'self'; script-src 'self' https://va.vercel-scripts.com https://vercel.live; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vercel.live; font-src 'self'; connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com https://vercel.live; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests";
 // frame-ancestors is only valid in HTTP response headers, not in <meta> tags.
 const CSP_META = CSP_BASE.replace("frame-ancestors 'none'; ", "");
 

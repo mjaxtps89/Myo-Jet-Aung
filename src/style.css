@@ -3,12 +3,12 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 @theme {
-  --font-sans: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --font-mono: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-sans: "Times New Roman", Times, serif;
+  --font-mono: "Times New Roman", Times, serif;
 }
 
 :root {
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
   color: #f5f5f5;
   background: #080808;
   font-synthesis: none;
@@ -38,7 +38,7 @@ body {
 body,
 button,
 a {
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
 }
 a {
   color: inherit;
@@ -402,7 +402,7 @@ button {
 }
 .gaming-preview > span {
   color: #b8a8ff;
-  font: 700 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 9px "Times New Roman", Times, serif;
   letter-spacing: 0.15em;
 }
 .gaming-preview strong {
@@ -417,7 +417,7 @@ button {
   align-items: center;
   gap: 5px;
   color: #c9c4df;
-  font: 700 8px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 8px "Times New Roman", Times, serif;
   letter-spacing: 0.08em;
 }
 .gaming-preview > b svg {
@@ -455,7 +455,7 @@ button {
   border-radius: 999px;
   background: rgba(65, 201, 140, 0.13);
   color: #6ce0a9;
-  font: 700 7px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 7px "Times New Roman", Times, serif;
 }
 .footbuzz-match {
   margin-top: 13px;
@@ -492,7 +492,7 @@ button {
   gap: 8px;
   margin-top: 12px;
   color: #91a79d;
-  font: 700 8px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 8px "Times New Roman", Times, serif;
 }
 .footbuzz-standings span:last-of-type {
   color: #d3e6dc;
@@ -529,7 +529,7 @@ button {
 }
 .todo-preview > div span {
   color: #8ed4b5;
-  font: 700 8px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 8px "Times New Roman", Times, serif;
   letter-spacing: 0.12em;
 }
 .todo-preview > div strong {
@@ -560,7 +560,7 @@ button {
 .todo-preview > small {
   margin-top: 4px;
   color: #80a997;
-  font: 700 7px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 700 7px "Times New Roman", Times, serif;
   letter-spacing: 0.08em;
 }
 .visual-hrms {
@@ -643,7 +643,7 @@ button {
 }
 .metric-card small {
   color: #8d95a8;
-  font: 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px "Times New Roman", Times, serif;
 }
 .metric-card strong {
   margin-top: 8px;
@@ -724,7 +724,7 @@ button {
 }
 .qr-card span {
   color: #9da5b7;
-  font: 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px "Times New Roman", Times, serif;
 }
 .asset-chip {
   position: absolute;
@@ -735,7 +735,7 @@ button {
   border-radius: 5px;
   background: #1b1d29;
   color: #9da5b7;
-  font: 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px "Times New Roman", Times, serif;
   transform: rotate(4deg);
 }
 .asset-chip b {
@@ -757,7 +757,7 @@ button {
 }
 .project-meta span:last-child {
   color: #697286;
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
 }
 .project-copy h3 {
   margin: 12px 0 8px;
@@ -881,12 +881,12 @@ button {
   border-radius: 50%;
   background: rgba(255, 49, 84, 0.13);
   color: #ff6379;
-  font: 12px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 12px "Times New Roman", Times, serif;
 }
 .education-card p {
   margin: 0 0 7px;
   color: #ff6577;
-  font: 10px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 10px "Times New Roman", Times, serif;
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -904,8 +904,7 @@ button {
   margin: 10px 0 0;
   color: var(--muted);
   font:
-    12px/1.65 "Space Grotesk",
-    sans-serif;
+    12px/1.65 "Times New Roman", Times, serif;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -968,7 +967,7 @@ button {
 }
 .skill-rating b {
   color: white;
-  font: 11px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 11px "Times New Roman", Times, serif;
   white-space: nowrap;
 }
 .skill-rating b small {
@@ -1346,7 +1345,7 @@ body {
 
 .nav-brand {
   gap: 5px;
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
   font-size: 17px;
 }
 
@@ -1364,7 +1363,7 @@ body {
   justify-content: center;
   gap: 9px;
   color: var(--muted);
-  font: 10px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 10px "Times New Roman", Times, serif;
   letter-spacing: 0.08em;
 }
 
@@ -1450,7 +1449,7 @@ body {
   justify-content: space-between;
   padding: 4px 4px 13px;
   color: var(--muted);
-  font: 11px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 11px "Times New Roman", Times, serif;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -1486,7 +1485,7 @@ body {
 
 .menu-panel > a span {
   color: var(--muted-dim);
-  font: 10px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 10px "Times New Roman", Times, serif;
 }
 
 .hero {
@@ -1540,7 +1539,7 @@ body {
 .hero-note-label,
 .connect-label {
   color: #ff7285;
-  font: 10px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 10px "Times New Roman", Times, serif;
   letter-spacing: 0.12em;
 }
 
@@ -1609,7 +1608,7 @@ body {
   top: 50%;
   left: 50%;
   color: rgba(255, 255, 255, 0.045);
-  font: 800 clamp(170px, 23vw, 310px)/1 "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 800 clamp(170px, 23vw, 310px)/1 "Times New Roman", Times, serif;
   letter-spacing: -0.12em;
   transform: translate(-58%, -50%);
 }
@@ -1633,7 +1632,7 @@ body {
   border-radius: 5px;
   background: rgba(15, 17, 26, 0.86);
   color: #e8eaf0;
-  font: 9px/1.5 "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px/1.5 "Times New Roman", Times, serif;
   letter-spacing: 0.08em;
 }
 
@@ -1681,7 +1680,7 @@ body {
 
 .section-kicker span {
   color: var(--muted-dim);
-  font-family: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
 }
 
 .section-heading h2 {
@@ -1737,7 +1736,7 @@ body {
 .featured-card-top {
   justify-content: space-between;
   color: #ff7285;
-  font: 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px "Times New Roman", Times, serif;
   letter-spacing: 0.08em;
 }
 
@@ -1745,7 +1744,7 @@ body {
 .service-card-heading > b,
 .skill-group-heading > b {
   color: var(--muted-dim);
-  font: 10px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 10px "Times New Roman", Times, serif;
 }
 
 .featured-card h3,
@@ -1807,7 +1806,7 @@ body {
 .skill-group-heading p {
   margin: 1px 0 6px;
   color: #ff7285;
-  font: 9px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 9px "Times New Roman", Times, serif;
   letter-spacing: 0.1em;
 }
 
@@ -1896,7 +1895,7 @@ body {
   border-radius: 50%;
   background: var(--accent-soft);
   color: #ff7285;
-  font: 11px "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  font: 11px "Times New Roman", Times, serif;
 }
 
 .experience-card h3 {
@@ -2007,7 +2006,7 @@ body {
 .education-description {
   margin: 12px 0 0 !important;
   color: var(--muted) !important;
-  font: 11px/1.7 "Space Grotesk", "Segoe UI", Arial, sans-serif !important;
+  font: 11px/1.7 "Times New Roman", Times, serif !important;
   text-transform: none !important;
   letter-spacing: normal !important;
 }
