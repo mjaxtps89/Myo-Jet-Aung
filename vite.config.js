@@ -6,7 +6,8 @@ import tailwindcss from "@tailwindcss/vite";
 
 const SITE_URL = "https://myo-jet-aung.vercel.app";
 const SITE_NAME = "Myo Jet Aung";
-const SITE_TITLE = "Myo Jet Aung — Full-Stack Developer & IT Executive | Portfolio";
+const SITE_TITLE =
+  "Myo Jet Aung — Full-Stack Developer & IT Executive | Portfolio";
 const SITE_DESCRIPTION =
   "Myo Jet Aung is a Full-Stack Developer and IT Executive based in Yangon, Myanmar. Explore React, Node.js, and database projects, technical skills, experience, and contact details.";
 
@@ -151,7 +152,11 @@ function apiDevPlugin() {
           console.error("Contact API (dev) error:", error);
           res.statusCode = 500;
           res.setHeader("Content-Type", "application/json");
-          res.end(JSON.stringify({ error: "Local API failed. Check the dev server terminal." }));
+          res.end(
+            JSON.stringify({
+              error: "Local API failed. Check the dev server terminal.",
+            }),
+          );
         }
       });
     },
@@ -162,6 +167,7 @@ function virtualDocumentPlugin() {
   const createHtml = ({ headExtra = "", body = "" } = {}) => `<!doctype html>
 <html lang="en">
   <head>
+  <meta name="google-site-verification" content="wZyx1oCrTEmoYmgbJ-39kcx1Mu2rY-IvS0drjGC_Bmk" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${SITE_TITLE}</title>
@@ -223,14 +229,18 @@ function virtualDocumentPlugin() {
     });
 
     try {
-      const [{ default: React }, { renderToString }, { default: App }] = await Promise.all([
-        import("react"),
-        import("react-dom/server"),
-        ssrServer.ssrLoadModule("/src/App.jsx"),
-      ]);
+      const [{ default: React }, { renderToString }, { default: App }] =
+        await Promise.all([
+          import("react"),
+          import("react-dom/server"),
+          ssrServer.ssrLoadModule("/src/App.jsx"),
+        ]);
       prerenderedHtml = renderToString(React.createElement(App));
     } catch (error) {
-      console.warn("Prerender skipped, falling back to client-only HTML:", error);
+      console.warn(
+        "Prerender skipped, falling back to client-only HTML:",
+        error,
+      );
       prerenderedHtml = "";
     } finally {
       await ssrServer.close();
@@ -252,8 +262,12 @@ function virtualDocumentPlugin() {
         const transformed = await server.transformIndexHtml(
           req.url || "/",
           createHtml({
-            headExtra: '\n    <link rel="stylesheet" href="/src/style.css" />\n    <link rel="stylesheet" href="/src/portfolio.css" />',
-          }).replace("</body>", '    <script type="module" src="/src/main.jsx"></script>\n  </body>'),
+            headExtra:
+              '\n    <link rel="stylesheet" href="/src/style.css" />\n    <link rel="stylesheet" href="/src/portfolio.css" />',
+          }).replace(
+            "</body>",
+            '    <script type="module" src="/src/main.jsx"></script>\n  </body>',
+          ),
         );
         res.statusCode = 200;
         res.setHeader("Content-Type", "text/html");
@@ -271,8 +285,7 @@ function virtualDocumentPlugin() {
           ...(entry.viteMetadata?.importedCss || []),
           ...Object.keys(bundle).filter(
             (fileName) =>
-              fileName.endsWith(".css") &&
-              bundle[fileName].type === "asset",
+              fileName.endsWith(".css") && bundle[fileName].type === "asset",
           ),
         ]),
       ];
@@ -281,8 +294,10 @@ function virtualDocumentPlugin() {
         .join("\n");
       const scripts = `    <script type="module" src="/${entry.fileName}"></script>`;
       const body = await getPrerenderedHtml();
-      const document = createHtml({ headExtra: `\n${cssLinks ? `\n${cssLinks}\n` : ""}`, body })
-        .replace("</body>", `${scripts}\n  </body>`);
+      const document = createHtml({
+        headExtra: `\n${cssLinks ? `\n${cssLinks}\n` : ""}`,
+        body,
+      }).replace("</body>", `${scripts}\n  </body>`);
 
       this.emitFile({
         type: "asset",
@@ -302,10 +317,14 @@ export default defineConfig({
   },
   server: {
     headers: {
-      "Content-Security-Policy": CSP_BASE.replace("script-src 'self'", "script-src 'self' 'unsafe-eval'").replace("connect-src 'self'", "connect-src 'self' ws: wss:"),
+      "Content-Security-Policy": CSP_BASE.replace(
+        "script-src 'self'",
+        "script-src 'self' 'unsafe-eval'",
+      ).replace("connect-src 'self'", "connect-src 'self' ws: wss:"),
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "Permissions-Policy":
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
       "X-Frame-Options": "DENY",
       "Cross-Origin-Opener-Policy": "same-origin",
       "Cross-Origin-Resource-Policy": "same-origin",
@@ -316,7 +335,8 @@ export default defineConfig({
       "Content-Security-Policy": CSP_BASE,
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
-      "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+      "Permissions-Policy":
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
       "X-Frame-Options": "DENY",
       "Cross-Origin-Opener-Policy": "same-origin",
       "Cross-Origin-Resource-Policy": "same-origin",
